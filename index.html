@@ -376,6 +376,48 @@
     transition:opacity .2s ease, transform .2s ease;
   }
   .back-to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+.sv-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0}
+.sv-tab,.sv-bell{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:9px 14px;font:600 13px var(--sans);cursor:pointer}
+.sv-tab.on{border-color:var(--cyan);color:var(--cyan)}
+.sv-bell.on{border-color:var(--red);color:var(--red)}
+.sv-pill{background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.sv-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.sv-kpi{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c);border-radius:var(--radius);padding:12px;min-width:0}
+.sv-kpi b{display:block;font:700 22px var(--mono);color:var(--c)}.sv-kpi span{font-size:12px;opacity:.8}
+.sv-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.sv-panel h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sv-bar{display:grid;grid-template-columns:130px 1fr 36px;gap:8px;align-items:center;font-size:12px;margin:4px 0}
+.sv-bar i{display:block;height:8px;border-radius:4px;background:var(--c);width:var(--w);min-width:3px}.sv-bar em{font-style:normal;text-align:right;font-family:var(--mono)}
+.sv-line{font-size:13px;padding:3px 0}.sv-warn{color:var(--amber)}
+.sv-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.sv-tools input[type=search],.sv-tools select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:13px var(--sans);min-width:0;flex:1 1 180px}
+.sv-count{font-size:12px;opacity:.7;margin:4px 0}
+.sv-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);max-width:100%}
+.sv-table{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5px}
+.sv-table th{position:sticky;top:0;background:var(--surface);text-align:left;padding:8px;border-bottom:1px solid var(--border)}
+.sv-table td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.sv-table td a{color:var(--cyan);word-break:break-all}.sv-info{max-width:260px;opacity:.85}
+.sv-table select{background:transparent;color:var(--c);border:1px solid var(--c);border-radius:6px;padding:3px 4px;font:600 11.5px var(--sans)}
+.sv-act button,.sv-it-a button{cursor:pointer}.sv-act button{background:none;border:0;font-size:15px}
+.sv-rel{white-space:nowrap}
+.sv-chip{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:1px 8px;font:11px var(--mono);margin:1px 2px 1px 0;opacity:.85}
+.sv-chip.ok{border-color:var(--green);color:var(--green)}.sv-chip.late{border-color:var(--red);color:var(--red);opacity:1}
+@media (hover:hover) and (pointer:fine){.sv-table tr:hover td{background:rgba(79,200,209,.06)}}
+.sv-foot{flex-wrap:wrap}
+.sv-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:200;padding:12px}
+.sv-ov.open{display:flex}
+.sv-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.sv-box h2{margin:0;padding:14px 16px;font-size:16px;border-bottom:1px solid var(--border)}
+.sv-body{padding:12px 16px;overflow-y:auto;overscroll-behavior:contain}.sv-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.sv-item{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
+.sv-it-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.sv-it-s{font-size:12px;opacity:.7;margin:3px 0 6px;word-break:break-all}.sv-it-a{display:flex;gap:6px;flex-wrap:wrap}
+.sv-fld{display:block;margin-bottom:10px;font-size:12px}.sv-fld input,.sv-fld select,.sv-fld textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font:14px var(--sans);margin-top:3px}
+.sv-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--cyan);color:var(--text);padding:10px 14px;border-radius:10px;font-size:13px;z-index:300;max-width:90vw}
+.sv-from{font-size:13px;padding:8px 10px;border:1px dashed var(--border);border-radius:8px;margin-bottom:10px;word-break:break-all}
+.sv-note{font-size:12px;opacity:.75;margin-top:6px}.sv-gl{max-height:340px;overflow-y:auto}
+.sv-grp{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border);flex-wrap:wrap}.sv-grp small{display:block;opacity:.65;font-size:11.5px}
+.sv-max{font-size:12px;font-weight:400;display:flex;gap:6px;align-items:center}.sv-max input{width:62px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px}
+#svm-body{min-height:240px}
 </style>
 </head>
 <body>
@@ -434,7 +476,9 @@
     </div>
   </div>
 
-  <div class="stats" id="statsBar"></div>
+  <div class="sv-tabs"><button class="sv-tab on" data-view="ann" type="button">🎯 Annonces</button><button class="sv-tab" data-view="suivi" type="button">📋 Suivi candidatures <span class="sv-pill" id="svTabBadge" style="display:none"></span></button><button class="sv-bell" id="svBell" type="button" title="Relances à faire">🔔 <span id="svBellN">0</span></button></div>
+<div id="viewAnn">
+<div class="stats" id="statsBar"></div>
 
   <div class="controls">
     <div class="search-box">
@@ -451,7 +495,7 @@
     <select id="sourceFilter">
       <option value="all">Toutes les sources</option>
       <option value="cfa">🎓 Via CFA</option>
-      <option value="direct">🏢 Hors CFA (direct)</option>
+      <option value="adm">✅ Écoles admises (ENI · Ynov · AFTEC · ESGI)</option><option value="othercfa">🏫 Autres CFA / écoles</option><option value="direct">🏢 Hors CFA (direct)</option>
     </select>
     <select id="consultableFilter">
       <option value="all">Lien : tous</option>
@@ -465,8 +509,10 @@
     </select>
     <label class="chk"><input type="checkbox" id="bacOnly"> ⭐ Accessible Bac</label>
     <label class="chk"><input type="checkbox" id="hideArchived" checked> Masquer archivées/pourvues</label>
+    <label class="chk" title="ENI · Ynov · AFTEC · ESGI"><input type="checkbox" id="hideEcoles"> 🙈 Masquer les 4 écoles admises</label>
     <button class="btn ghost" id="showArchivedBtn" style="font-size:12.5px;">📦 Voir archivées</button>
     <button class="btn primary" id="addBtn">+ Ajouter une annonce</button>
+    <button class="btn ghost" id="dedupeBtn" type="button" style="font-size:12.5px;">🧹 Doublons</button>
   </div>
 
   <div class="result-count" id="resultCount"></div>
@@ -498,6 +544,8 @@
     <span class="legend-item"><span class="legend-dot dot-cfa"></span> CFA / écoles</span>
   </div>
 
+</div>
+<div id="viewSuivi" style="display:none"></div>
   <footer>
     Dossier constitué à partir de recherches web, dernière mise à jour le 18/08/2026 (AFTEC Rennes — 289 offres informatique parcourues, MyDigitalSchool Rennes, ESNA Rennes/Bruz, CMA Formation Bruz, Hellowork, La bonne alternance, Rennes Métropole, Région Bretagne / emploi-territorial.fr, entreprises cyber rennaises). Les annonces d'alternance changent vite et certaines des 16 annonces 2026 ci-dessus peuvent déjà être pourvues ou closes (c'est le cas confirmé des 3 annonces hors CFA) au moment où tu lis ceci — elles restent utiles comme indicateur des employeurs actifs sur ce type de poste.
     <br><br>
@@ -610,6 +658,9 @@
   </div>
 </div>
 
+<div class="sv-ov" id="svPop"><div class="sv-box"><h2>🔔 Relances à faire (<span id="svPopN">0</span>)</h2><div class="sv-body" id="svPopList"></div><div class="sv-foot"><button class="btn ghost" id="svPopLater" type="button">Plus tard aujourd’hui</button><button class="btn primary" id="svPopClose" type="button">Fermer</button></div></div></div>
+<div class="sv-ov" id="svEd"><div class="sv-box"><h2 id="svEdTitle">Candidature</h2><div class="sv-body"><label class="sv-fld">Organisme<input id="sv-o"></label><label class="sv-fld">Adresse e-mail<input id="sv-e" type="email"></label><label class="sv-fld">Statut<select id="sv-s"></select></label><label class="sv-fld">Date d’envoi<input id="sv-d" type="date"></label><label class="sv-fld">Action / info<textarea id="sv-n" rows="3"></textarea></label></div><div class="sv-foot"><button class="btn ghost" id="svEdCancel" type="button">Annuler</button><button class="btn primary" id="svEdSave" type="button">Enregistrer</button></div></div></div>
+<div class="sv-ov" id="svMail"><div class="sv-box"><h2 id="svMailTitle">Message</h2><div class="sv-body"><div class="sv-from">De : <b>Simon JUTGÉ</b> &lt;simon.jutge@free.fr&gt;</div><label class="sv-fld">À<input id="svm-to"></label><label class="sv-fld" id="svm-bccw">Cci (copie cachée)<textarea id="svm-bcc" rows="3"></textarea></label><label class="sv-fld">Objet<input id="svm-sub"></label><label class="sv-fld">Message<textarea id="svm-body" rows="14"></textarea></label><div class="sv-note" id="svm-note"></div></div><div class="sv-foot"><button class="btn ghost" data-sv="m-close" type="button">Fermer</button><button class="btn ghost" data-sv="m-copy" type="button">📋 Copier</button><button class="btn ghost" data-sv="m-cv" type="button">📎 CV</button><button class="btn ghost" id="svm-site" data-sv="m-site" type="button">🌐 Site</button><button class="btn secondary" id="svm-open" data-sv="m-open" type="button">✉️ Ouvrir ma messagerie</button><button class="btn primary" id="svm-sent" data-sv="m-sent" type="button">✅ Marquer envoyé</button></div></div></div>
 <button id="backToTopBtn" class="back-to-top" type="button" title="Retour en haut" aria-label="Retour en haut">⬆️</button>
 
 <script>(function(){
@@ -858,6 +909,7 @@
   let hiddenIds = [];        // Annonces (de base ou custom) supprimées manuellement par l'utilisateur
   let trash = [];             // Corbeille : { item, deletedAt, wasBase, wasEditedBase } — restaurable, cap 30
   let lastScanDate = null;
+  let suivi = null;       // Suivi des candidatures (tableau de bord + relances)
   let saveTimer = null;
   let cloudPushTimer = null;
   let stateLoaded = false; // true une fois loadState() terminé — voir scheduleSave()
@@ -1039,7 +1091,7 @@
   async function cloudPush(){
     if(!syncCfg || !syncCfg.apiKey || !syncCfg.binId){ return false; }
     setSyncStatus('loading', 'Synchronisation en cours…');
-    const base = { itemStates, customListings, customCfa, customEmployeurs, hiddenIds, lastScanDate, lastModified: Date.now() };
+    const base = { itemStates, customListings, customCfa, customEmployeurs, suivi, hiddenIds, lastScanDate, lastModified: Date.now() };
     try{
       // Tentative 1 : tout, corbeille comprise.
       let res = await pushPayloadToJsonBin(syncCfg.binId, syncCfg.apiKey, { ...base, trash });
@@ -1072,7 +1124,7 @@
     }catch(e){ setSyncStatus('err', '⚠️ JSONBin injoignable — modifs enregistrées localement'); return false; }
   }
   async function cloudCreate(apiKey){
-    const payload = { itemStates:{}, customListings:[], customCfa:[], customEmployeurs:[], hiddenIds:[], trash:[], lastScanDate:null, lastModified:0 };
+    const payload = { itemStates:{}, customListings:[], customCfa:[], customEmployeurs:[], hiddenIds:[], trash:[], suivi:null, lastScanDate:null, lastModified:0 };
     const r = await fetch(JSONBIN, {
       method:'POST', signal: AbortSignal.timeout(10000),
       headers:{ 'Content-Type':'application/json', 'X-Master-Key': apiKey, 'X-Bin-Name':'radar-alternance', 'X-Private-Bin':'true', 'X-Bin-Versioning': 'false' },
@@ -1100,10 +1152,11 @@
       customListings   = cloud.customListings   || [];
       customCfa        = cloud.customCfa        || [];
       customEmployeurs = cloud.customEmployeurs || [];
+      suivi            = Array.isArray(cloud.suivi) ? cloud.suivi : suivi;
       hiddenIds        = cloud.hiddenIds        || [];
       trash            = cloud.trash            || [];
       lastScanDate     = cloud.lastScanDate     || null;
-      await safeStorageSet(STORAGE_KEY, JSON.stringify({ itemStates, customListings, customCfa, customEmployeurs, hiddenIds, trash, lastScanDate, lastModified: cloud.lastModified }));
+      await safeStorageSet(STORAGE_KEY, JSON.stringify({ itemStates, customListings, customCfa, customEmployeurs, suivi, hiddenIds, trash, lastScanDate, lastModified: cloud.lastModified }));
       renderAll(); updateScanHead(); updateTrashBadge();
       setSyncStatus('ok', '☁️ Données cloud plus récentes — dossier mis à jour');
     } else {
@@ -1226,6 +1279,7 @@
         customListings = parsed.customListings || [];
         customCfa = parsed.customCfa || [];
         customEmployeurs = parsed.customEmployeurs || [];
+        suivi = Array.isArray(parsed.suivi) ? parsed.suivi : null;
         hiddenIds = parsed.hiddenIds || [];
         trash = parsed.trash || [];
         lastScanDate = parsed.lastScanDate || null;
@@ -1254,7 +1308,7 @@
   }
 
   async function persistState(){
-    const payload = { itemStates, customListings, customCfa, customEmployeurs, hiddenIds, trash, lastScanDate, lastModified: Date.now() };
+    const payload = { itemStates, customListings, customCfa, customEmployeurs, suivi, hiddenIds, trash, lastScanDate, lastModified: Date.now() };
     const ok = await safeStorageSet(STORAGE_KEY, JSON.stringify(payload));
     if(ok) flashSaved();
     // Push cloud avec debounce (2s après la sauvegarde locale)
@@ -1385,7 +1439,7 @@
 
   function renderStats(){
     const items = allListings();
-    const bac = items.filter(i=>i.accessibleBac).length;
+    const bac = items.filter(i=>isBacOk(i)).length;
     const unavailable = items.filter(i=>i.lienConsultable===false).length;
     const direct = items.filter(i=>!i.cfa).length;
     const toContact = items.filter(i=>{
@@ -1438,13 +1492,17 @@
     const partner = document.getElementById('partnerFilter').value;
     const bacOnly = document.getElementById('bacOnly').checked;
     const hideArchived = document.getElementById('hideArchived').checked;
+    const hideEcoles = document.getElementById('hideEcoles').checked;
     const st = getState(item.id).status;
 
     if(hideArchived && st==='archivee') return false;
-    if(bacOnly && !item.accessibleBac) return false;
+    if(hideEcoles && isEcoleOk(item)) return false;
+    if(bacOnly && !isBacOk(item)) return false;
     if(cycle!=='all' && item.cycle!==cycle) return false;
     if(source==='cfa' && !item.cfa) return false;
     if(source==='direct' && item.cfa) return false;
+    if(source==='adm' && !isEcoleOk(item)) return false;
+    if(source==='othercfa' && (!item.cfa || isEcoleOk(item))) return false;
     if(consultable==='consultable' && item.lienConsultable===false) return false;
     if(consultable==='unavailable' && item.lienConsultable!==false) return false;
     if(partner !== 'all'){
@@ -1512,8 +1570,9 @@
             ${item.ref ? `<span class="badge">${escapeHtml(item.ref)}</span>` : ''}
             <span class="badge cycle">rentrée ${escapeHtml(item.cycle)}</span>
             ${!item.cfa ? `<span class="badge direct">🏢 CANDIDATURE DIRECTE</span>` : ''}
+            ${isEcoleOk(item) ? `<span class="badge direct" style="color:var(--green);border-color:var(--green)">✅ ÉCOLE ADMISE</span>` : ''}
             ${item.cyberFocus ? `<span class="badge cyber">🛡️ CYBERSÉCURITÉ</span>` : ''}
-            ${item.accessibleBac ? `<span class="badge star">⭐ ACCESSIBLE BAC</span>` : ''}
+            ${isBacOk(item) ? `<span class="badge star">⭐ ACCESSIBLE BAC</span>` : ''}
             ${item.lienConsultable===false ? `<span class="badge unavailable">⚠️ NON CONSULTABLE EN LIGNE</span>` : ''}
           </div>
         </div>
@@ -1536,6 +1595,7 @@
           ${item.lien && item.lien!=='#' ? `<a href="${escapeHtml(item.lien)}" target="_blank" rel="noopener noreferrer" class="${item.lienConsultable===false?'link-unavailable':''}">${item.lienConsultable===false ? '🔗 Lien (non consultable)' : '🔗 Lien officiel'}</a>` : ''}
           ${item.email ? `<a href="mailto:${escapeHtml(item.email)}">✉️ ${escapeHtml(item.email)}</a>` : ''}
           ${item.telephone ? `<a href="tel:${escapeHtml(String(item.telephone).replace(/[^\d+]/g,''))}">📞 ${escapeHtml(item.telephone)}</a>` : ''}
+          <button class="btn secondary sv-apply-btn" data-id="${escapeHtml(item.id)}" style="font-size:12.5px;padding:6px 10px;">✉️ Candidature</button>
           <button class="btn ghost edit-btn" data-id="${escapeHtml(item.id)}" style="font-size:12.5px;padding:6px 10px;">✏️ Modifier</button>
           <button class="btn ghost delete-btn" data-id="${escapeHtml(item.id)}" style="font-size:12.5px;padding:6px 10px;">🗑️ Supprimer</button>
         </div>
@@ -1712,7 +1772,7 @@
     }
   }
 
-  function renderAll(){ populatePartnerFilter(); renderStats(); renderGrid(); renderCfa(); renderMap(); }
+  function renderAll(){ try{ renderSuivi(); }catch(e){ console.error(e); } populatePartnerFilter(); renderStats(); renderGrid(); renderCfa(); renderMap(); }
 
   /* ============ TERMINAL TYPE EFFECT ============ */
   function typeTerminal(){
@@ -1739,7 +1799,7 @@
     document.getElementById('f-lieu').value        = item.lieu || '';
     document.getElementById('f-cycle').value       = item.cycle || '2027';
     document.getElementById('f-niveau').value      = item.niveau || '';
-    document.getElementById('f-bac').value         = item.accessibleBac ? 'oui' : 'non';
+    document.getElementById('f-bac').value         = isBacOk(item) ? 'oui' : 'non';
     document.getElementById('f-salaire').value     = item.salaire || '';
     document.getElementById('f-date').value        = item.datePublication || '';
     document.getElementById('f-echeance').value    = item.echeance || '';
@@ -1794,7 +1854,7 @@
       lieu:          document.getElementById('f-lieu').value.trim(),
       cycle:         document.getElementById('f-cycle').value,
       niveau:        document.getElementById('f-niveau').value.trim(),
-      accessibleBac: document.getElementById('f-bac').value === 'oui',
+      accessibleBac: document.getElementById('f-bac').value === 'oui', _bacManual:true,
       salaire:       document.getElementById('f-salaire').value.trim(),
       datePublication: document.getElementById('f-date').value,
       echeance:      document.getElementById('f-echeance').value.trim(),
@@ -2378,17 +2438,14 @@
           found.forEach(it=>{
             if(!it || !it.poste || !it.entreprise) return;
             if(OFF_TOPIC_POSTE_RX.test(it.poste)) return; // hors-profil (commercial/vente) — filtré même si le modèle l'a quand même renvoyé
-            const isDup = allListings().some(x =>
-              (x.lien && it.lien && x.lien===it.lien) ||
-              (String(x.poste||'').toLowerCase()===String(it.poste).toLowerCase() && String(x.entreprise||'').toLowerCase()===String(it.entreprise).toLowerCase())
-            );
+            const isDup = !!findDup({ id:'new', poste:it.poste, entreprise:it.entreprise, lien:it.lien, lieu:it.lieu||'', niveau:it.niveau||'', niveauCible:it.niveauCible||'BTS', accessibleBac:!!it.accessibleBac, cycle:/2027/.test((it.datePublication||'')+(it.echeance||'')+(it.debut||'')) ? '2027' : '2026' }, allListings());
             if(isDup) return;
             customListings.push({
               id:'scan-'+Date.now()+'-'+totalAdded, ref:null,
               poste:it.poste, option:it.option||'',
               entreprise:it.entreprise, cfa:it.cfa||'',
               lieu:it.lieu||'', niveau:it.niveau||'',
-              accessibleBac: !!it.accessibleBac,
+              accessibleBac: bacAuto(it),
               salaire:it.salaire||'', datePublication:it.datePublication || new Date().toISOString().slice(0,10),
               echeance:it.echeance||'', debut:it.debut||'',
               email:it.email||null, telephone:it.telephone||null,
@@ -2740,7 +2797,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
     const headers = ['Référence','Poste','Entreprise','CFA','Lieu','Niveau demandé','Accessible Bac','Salaire','Date publication','Échéance','Début','Email','Téléphone','Lien','Lien consultable','Statut','Notes'];
     const rows = items.map(i=>{
       const st = getState(i.id);
-      return [i.ref||'', i.poste, i.entreprise, i.cfa||'', i.lieu, i.niveau, i.accessibleBac?'Oui':'Non', i.salaire, i.datePublication, i.echeance, i.debut||'', i.email||'', i.telephone||'', i.lien, i.lienConsultable===false?'Non':'Oui', (STATUS_MAP[st.status]||{}).l||'', st.notes||''].map(csvEscape).join(',');
+      return [i.ref||'', i.poste, i.entreprise, i.cfa||'', i.lieu, i.niveau, isBacOk(i)?'Oui':'Non', i.salaire, i.datePublication, i.echeance, i.debut||'', i.email||'', i.telephone||'', i.lien, i.lienConsultable===false?'Non':'Oui', (STATUS_MAP[st.status]||{}).l||'', st.notes||''].map(csvEscape).join(',');
     });
     const csv = [headers.map(csvEscape).join(','), ...rows].join('\r\n');
     const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
@@ -2758,7 +2815,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
       'Hors CFA (candidature directe)': i.cfa ? 'Non' : 'Oui',
       'Lieu': i.lieu||'',
       'Niveau demandé': i.niveau||'',
-      'Accessible Bac': i.accessibleBac ? 'Oui' : 'Non',
+      'Accessible Bac': isBacOk(i) ? 'Oui' : 'Non',
       'Salaire': i.salaire||'',
       'Date publication': i.datePublication||'',
       'Début': i.debut||'',
@@ -2789,7 +2846,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
       return;
     }
     const all = allListings();
-    const bacItems = sortItems(all.filter(i=>i.accessibleBac));
+    const bacItems = sortItems(all.filter(i=>isBacOk(i)));
     const horsOuNonConsultable = sortItems(all.filter(i=>!i.cfa || i.lienConsultable===false));
 
     const wb = XLSX.utils.book_new();
@@ -2992,7 +3049,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
   async function downloadBackup(){
     const payload = {
       app:'radar-alternance-sio-sisr', version:1, exportedAt:new Date().toISOString(),
-      itemStates, customListings, customCfa, customEmployeurs, hiddenIds, trash, lastScanDate, lastModified: Date.now()
+      itemStates, customListings, customCfa, customEmployeurs, suivi, hiddenIds, trash, lastScanDate, lastModified: Date.now()
     };
     const json = JSON.stringify(payload, null, 2);
     const filename = `radar-alternance-sauvegarde-${fileStamp()}.json`;
@@ -3022,7 +3079,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
       app:'radar-alternance-sio-sisr', version:1,
       exportedAt: data.lastModified ? new Date(data.lastModified).toISOString() : new Date().toISOString(),
       itemStates: data.itemStates||{}, customListings: data.customListings||[], customCfa: data.customCfa||[],
-      customEmployeurs: data.customEmployeurs||[], hiddenIds: data.hiddenIds||[], trash: data.trash||[],
+      customEmployeurs: data.customEmployeurs||[], suivi: data.suivi||null, hiddenIds: data.hiddenIds||[], trash: data.trash||[],
       lastScanDate: data.lastScanDate||null, lastModified: data.lastModified||null
     };
     const json = JSON.stringify(payload, null, 2);
@@ -3052,6 +3109,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
     customListings   = data.customListings   || [];
     customCfa        = data.customCfa        || [];
     customEmployeurs = data.customEmployeurs || [];
+    if(Array.isArray(data.suivi)) suivi = data.suivi;
     hiddenIds         = data.hiddenIds        || [];
     trash             = data.trash            || [];
     lastScanDate      = data.lastScanDate     || null;
@@ -3105,6 +3163,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
     const addedCfa        = mergeById(customCfa,        data.customCfa);
     const addedEmployeurs = mergeById(customEmployeurs, data.customEmployeurs);
 
+    if(Array.isArray(data.suivi)){ ensureSuivi(); const sids = new Set(suivi.map(x=>x.id)); data.suivi.forEach(x=>{ if(x && x.id && !sids.has(x.id)) suivi.push(x); }); }
     (data.hiddenIds||[]).forEach(id=>{ if(id && !hiddenIds.includes(id)) hiddenIds.push(id); });
 
     // trash a une forme différente ({item:{...}, deletedAt, ...}) : l'id est dans .item.id, pas à la racine.
@@ -3175,11 +3234,20 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
       searchDebounceTimer = setTimeout(renderGrid, 180);
     });
     document.getElementById('cycleFilter').addEventListener('change', renderGrid);
-    document.getElementById('sourceFilter').addEventListener('change', renderGrid);
+    document.getElementById('sourceFilter').addEventListener('change', ()=>{
+      // « Écoles admises » et « Masquer les 4 écoles » se contredisent : le dernier choix l'emporte
+      if(document.getElementById('sourceFilter').value==='adm') document.getElementById('hideEcoles').checked = false;
+      renderGrid();
+    });
     document.getElementById('consultableFilter').addEventListener('change', renderGrid);
     document.getElementById('sortSelect').addEventListener('change', renderGrid);
     document.getElementById('bacOnly').addEventListener('change', renderGrid);
     document.getElementById('hideArchived').addEventListener('change', renderGrid);
+    document.getElementById('hideEcoles').addEventListener('change', ()=>{
+      const sf = document.getElementById('sourceFilter');
+      if(document.getElementById('hideEcoles').checked && sf.value==='adm') sf.value = 'all';
+      renderGrid();
+    });
 
     document.getElementById('addBtn').addEventListener('click', ()=>openModal(null));
     document.getElementById('cancelAdd').addEventListener('click', closeModal);
@@ -3254,6 +3322,401 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
     toggle();
   }
 
+/* ================= SUIVI · NIVEAU BAC · DOUBLONS (v2) ================= */
+const SUIVI_SEED = [{"id":"s001","n0":1,"o":"A00 | Cybersécurité","e":"contact@a00.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Cybersécurité & IA souveraine — structure d'un seul fondateur — Rennes — capacité d'accueil alternant incertaine","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s002","n0":2,"o":"A3BC","e":"dinesh.ujoodah@a3bc.io","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s003","n0":3,"o":"ABM","e":"abmrecrute@gmail.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s004","n0":4,"o":"ACCEIS – Rennes","e":"jobs@acceis.fr","s":"REFUS","d":"","n":"Niveau Licence","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s005","n0":5,"o":"Actual Computer","e":"infos@actualcomputer.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s006","n0":6,"o":"Aéroport Rennes Bretagne","e":"recrutement-seard@rennes.aeroport.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s007","n0":7,"o":"Airbus","e":"erecruiting@airbus.com","s":"ENVOYÉ — OK","d":"2026-09-11","n":"Adresse corrigée — renvoyer ce soir","d1":"2026-09-21","d2":"2026-10-06","d3":"","r1":"2026-09-30","r2":"2026-10-06","r3":""},{"id":"s008","n0":8,"o":"AIS 35","e":"recrutement@ais35.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s009","n0":9,"o":"Akerva","e":"talent@akerva.com","s":"EN VEILLE","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s010","n0":10,"o":"Alcyconie","e":"contact@alcyconie.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s011","n0":11,"o":"Alliasys - La Chapelle des Fougeretz","e":"contact@alliasys.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s012","n0":12,"o":"Almond","e":"campus@almond.eu","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s013","n0":13,"o":"Alten Technologies","e":"sophie.bouteiller@alten.com","s":"À RENVOYER","d":"2026-09-10","n":"Adresse e-mail invalide — 550 #5.1.0 Address rejected","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s014","n0":14,"o":"ALTESS","e":"contact@altess-france.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s015","n0":15,"o":"AMN Brains","e":"contact@amnbrains.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s016","n0":16,"o":"Amossys","e":"contact@amossys.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s017","n0":17,"o":"ANOZR WAY","e":"contact@anozrway.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s018","n0":18,"o":"APIXIT","e":"communication@apixit.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s019","n0":19,"o":"ASP France","e":"","s":"À FAIRE SUR SITE","d":"","n":"Ingénierie réseaux, téléphonie IP, solutions open-source Linux — Rennes — pas d'e-mail public trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s020","n0":20,"o":"Assys - Rennes","e":"","s":"À FAIRE SUR SITE","d":"","n":"https://www.a5sys.com/offres-demploi/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s021","n0":21,"o":"Atlas IP","e":"","s":"À FAIRE SUR SITE","d":"","n":"Formulaire de contact — pas d’e-mail public fiable trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s022","n0":22,"o":"Atos – Rennes","e":"atosrecrute-rennes@atos.net","s":"À FAIRE SUR SITE","d":"","n":"https://www.atos.ai/fr-fr/carrieres?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s023","n0":23,"o":"Avenir Systèmes","e":"contact@avenirsystemes.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Infrastructures réseaux (câblage, Wi-Fi, multi-sites) — Saint-Jacques-de-la-Lande","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s024","n0":24,"o":"Axians","e":"jerome.seyler@axians.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s025","n0":25,"o":"BDM Solutions","e":"contact@bdmslt.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Maintenance, gestion de parc, réseaux, serveurs — Bruz — priorité secondaire","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s026","n0":26,"o":"Bretagne Telecom","e":"recrutement@bretagnetelecom.fr","s":"À FAIRE SUR SITE","d":"2026-09-11","n":"https://www.blue.fr/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s027","n0":27,"o":"BSI / Briosque Services Informatique","e":"contact@briosque-info.bzh","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s028","n0":28,"o":"Business & I.T Consulting","e":"contact@business-and-it-consulting.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s029","n0":29,"o":"CAF Ille-et-Vilaine","e":"recrutement.caf35@caf.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s030","n0":30,"o":"Cailabs","e":"contact@cailabs.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s031","n0":31,"o":"CAPGEMINI","e":"","s":"À FAIRE SUR SITE","d":"","n":"https://www.capgemini.com/fr-fr/carrieres/parcours-professionnels/etudiants-diplomes/stage-et-alternance/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s032","n0":32,"o":"Central Com","e":"contact@centralcom.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s033","n0":33,"o":"Claranet","e":"recrutement@fr.clara.net","s":"REFUS","d":"2026-09-11","n":"En Vielle","d1":"","d2":"","d3":"2026-10-21","r1":"","r2":"","r3":""},{"id":"s034","n0":34,"o":"Cloud IAM","e":"support@cloud-iam.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s035","n0":35,"o":"Cognix Systems","e":"rennes@cognix-systems.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s036","n0":36,"o":"COMCYBER","e":"comcyber.recrutement.fct@intradef.gouv.fr","s":"À FAIRE SUR SITE","d":"","n":"1er envoi par e-mail resté sans réponse — repostuler via le site officiel, en reprenant le mail d'origine (transfert) : http://careers.flatchr.io/fr/company/comcyber/","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s037","n0":37,"o":"Comète Informatique","e":"","s":"À FAIRE SUR SITE","d":"","n":"Conseil systèmes/réseaux + formation cybersécurité — 10-19 salariés, Goven (~20 min de Rennes) — pas d'e-mail public trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s038","n0":38,"o":"Connecs Informatique","e":"contact@connecs-informatique.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s039","n0":39,"o":"Crédit Mutuel de Bretagne (CMB)","e":"servicerecrutement@arkea.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème — à retenter en 02/2027","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s040","n0":40,"o":"Crous Rennes-Bretagne","e":"recrutements@crous-rennes.fr","s":"À FAIRE SUR SITE","d":"","n":"1er envoi par e-mail resté sans réponse — repostuler via le site Hellowork","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s041","n0":41,"o":"CY Mind","e":"contact@cymind.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s042","n0":42,"o":"CyberDev","e":"contact@cyberdev.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s043","n0":43,"o":"CYBERDREAM Solutions Informatiques","e":"contact@cyberdream-informatique.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s044","n0":44,"o":"Cybermyne","e":"a.desflots@cybermyne.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s045","n0":45,"o":"Daspren","e":"contact@daspren.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s046","n0":46,"o":"DEVmachine","e":"contact@devmachine.fr","s":"REFUS","d":"2026-09-27","n":"Conseil SI / informatique","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s047","n0":47,"o":"DGA-MI","e":"dga-mi-bruz.recrutement.fct@intradef.gouv.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s048","n0":48,"o":"DIGIBURO","e":"contact@digiburo.tech","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s049","n0":49,"o":"DSI Services Informatiques","e":"","s":"À FAIRE SUR SITE","d":"","n":"Pas d'e-mail public fiable trouvé — existence de l'entreprise non confirmée indépendamment, à vérifier avant envoi","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s050","n0":50,"o":"DynFi","e":"jobs@dynfi.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s051","n0":51,"o":"Easyliance","e":"recrutement@easylience.com","s":"REFUS","d":"2026-09-10","n":"Niveau Master","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s052","n0":52,"o":"Ethys","e":"contact@ethys.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s053","n0":53,"o":"FairTrust","e":"contact@fairtrust.com","s":"REFUS","d":"2026-09-11","n":"en Vielle laurent.moskala@fairtrust.com","d1":"","d2":"","d3":"2026-10-21","r1":"","r2":"","r3":""},{"id":"s054","n0":54,"o":"Foliateam","e":"chloe@foliateam.fr","s":"À FAIRE SUR SITE","d":"","n":"https://careers.werecruit.io/fr/foliateam/offres/candidature-spontanee-a3d087?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s055","n0":55,"o":"Formind","e":"recrutement@formind.fr","s":"REFUS","d":"2026-09-11","n":"En Vielle","d1":"","d2":"","d3":"2026-10-21","r1":"","r2":"","r3":""},{"id":"s056","n0":56,"o":"Fortil Rennes","e":"recrutement@fortil.group","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s057","n0":57,"o":"Gatewatcher","e":"aubin.debelleroche@gatewatcher.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s058","n0":58,"o":"GEOIDE Crypto&Com","e":"contact@geoide.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s059","n0":59,"o":"Glimps","e":"contact@glimps.re","s":"ENVOYÉ — OK","d":"","n":"https://careers.werecruit.io/fr/glimps","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s060","n0":60,"o":"Groupe Anemos","e":"contact@groupeanemos.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s061","n0":61,"o":"GS-IT France","e":"contact@gs-it.eu","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s062","n0":62,"o":"Here We Cloud","e":"contact@herewecloud.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Cloud, infrastructure, infogérance 24/7 — Rennes / Saint-Grégoire — petite structure (2 associés)","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s063","n0":63,"o":"HOLANN","e":"contact@holann.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Admin réseaux, cybersécurité, sauvegardes, infogérance — Saint-Grégoire","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s064","n0":64,"o":"IBM France","e":"recrutement.rennes@ibm.com","s":"À FAIRE SUR SITE","d":"","n":"https://www.ibm.com/fr-fr/careers/career-opportunities?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s065","n0":65,"o":"ICODIA","e":"contact@icodia.com","s":"REFUS","d":"","n":"En Vielle","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s066","n0":66,"o":"IDnow","e":"contact@idnow.io","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s067","n0":67,"o":"Imatag","e":"contact@imatag.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s068","n0":68,"o":"Imineti by Niji","e":"herve.troalic@niji.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s069","n0":69,"o":"INEO / EQUANS","e":"ineo-recrutement@equans.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s070","n0":70,"o":"Infranat","e":"hello@infranat.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s071","n0":71,"o":"IPCYB","e":"info@ipcyb.fr","s":"REFUS","d":"","n":"","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s072","n0":72,"o":"ISI Expert","e":"","s":"À FAIRE SUR SITE","d":"","n":"Infrastructures évolutives : cloud, virtualisation, stratégie numérique — créée en 2005, Rennes — pas d'e-mail public trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s073","n0":73,"o":"Jega Solutions","e":"contact@jegasolutions.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s074","n0":74,"o":"JG SYSTEMS","e":"contact@jg-systems.fr","s":"REFUS","d":"2026-09-27","n":"Infogérance, systèmes, sauvegardes, cybersécurité, cloud","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s075","n0":75,"o":"Kereval","e":"recrutement@kereval.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s076","n0":76,"o":"KERIONIS","e":"contact@kerionis.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s077","n0":77,"o":"Logisim","e":"logisim@free.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Conseil informatique (Simon Leprince) — Rennes — e-mail d’une fiche publique, à contrôler avant envoi","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s078","n0":78,"o":"Lootus Security","e":"recrutement@lootus.net","s":"REFUS","d":"2026-09-11","n":"","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s079","n0":79,"o":"Malizen","e":"hello@malizen.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s080","n0":80,"o":"Naval Group","e":"alternance.cyber@naval-group.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s081","n0":81,"o":"NEOSOFT","e":"","s":"À FAIRE SUR SITE","d":"","n":"https://www.neosoft.fr/rejoignez-neosoft-stage-alternance/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s082","n0":82,"o":"Neotrust","e":"kim@neotrust.io","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s083","n0":83,"o":"Neverhack","e":"contact@neverhack.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s084","n0":84,"o":"NEWTON SERVICES","e":"support@n-services.net","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Infogérance, serveurs, cloud, support informatique","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s085","n0":85,"o":"Nomios – Rennes","e":"recrutement@nomios.fr","s":"REFUS","d":"","n":"En Vielle","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s086","n0":86,"o":"Numih France","e":"nicolas.jolivet@sib.fr","s":"À RENVOYER","d":"2026-09-11","n":"Corrigé le 10/09 : contact@sib.fr → marion.piel@sib.fr (déjà en colonne C), à renvoyer avec la bonne adresse","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s087","n0":87,"o":"Nybble","e":"sebastien.lehuede@nybble.bzh","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s088","n0":88,"o":"OAKIPA","e":"","s":"À FAIRE SUR SITE","d":"","n":"Pas d'e-mail ni de site public fiable trouvé — Saint-Grégoire","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s089","n0":89,"o":"OCI","e":"info@oci.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s090","n0":90,"o":"OPEN","e":"","s":"À FAIRE SUR SITE","d":"","n":"https://www.open.global/open/recrutez/jeunes-talents?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s091","n0":91,"o":"Orange Cyberdefense","e":"recrutement.ocd@orange.com","s":"À L’ÉTUDE","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s092","n0":92,"o":"ORNISEC","e":"recrutement@ornisec.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s093","n0":93,"o":"Osiell","e":"rennes@osiell.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Services numériques / informatique","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s094","n0":94,"o":"Ouest Consulting IP3G","e":"","s":"À FAIRE SUR SITE","d":"","n":"Infra, cybersécurité, réseaux, cloud — ~60% ingénieurs systèmes/réseaux — Cesson-Sévigné — formulaire de contact uniquement (objet «Candidature»), pas d'e-mail","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s095","n0":95,"o":"Ovalt","e":"jchampenois@groupe-ovalt.com","s":"REFUS","d":"2026-09-10","n":"A SURVEILLER PEUT ETRE","d1":"","d2":"","d3":"2026-10-20","r1":"","r2":"","r3":""},{"id":"s096","n0":96,"o":"OWN","e":"contact@own.security","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s097","n0":97,"o":"Provectio","e":"bienvenue@provectio.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s098","n0":98,"o":"Proxidia","e":"contact@proxidia.fr","s":"REFUS","d":"2026-09-27","n":"Infogérance, cloud, cybersécurité pour TPE/PME — MSP créé en déc. 2024 — basé à Dinan (~45 min de Rennes)","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s099","n0":99,"o":"Quarkslab","e":"ehoudet@quarkslab.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s100","n0":100,"o":"RBI Informatique","e":"contact@rbi-informatique.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s101","n0":101,"o":"Région Bretagne","e":"recrutement@bretagne.bzh","s":"EN VEILLE","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème — en veille, à retenter en 03/2027","d1":"","d2":"","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s102","n0":102,"o":"Région Bretagne – Direction du numérique","e":"secretariat.dnsi@bretagne.bzh","s":"ENVOYÉ — OK","d":"2026-10-28","n":"Envoi du 28/10/2026 sans problème","d1":"2026-11-07","d2":"2026-11-22","d3":"","r1":"","r2":"","r3":""},{"id":"s103","n0":103,"o":"Rennes Métropole","e":"rh-recrutement@rennesmetropole.fr","s":"ENVOYÉ — OK","d":"2026-09-11","n":"Adresse corrigée — renvoyer ce soir","d1":"2026-09-21","d2":"2026-10-06","d3":"","r1":"2026-09-30","r2":"2026-10-06","r3":""},{"id":"s104","n0":104,"o":"RETIS","e":"","s":"À FAIRE SUR SITE","d":"","n":"Digital Workplace, infra IT, cybersécurité — 170 salariés (groupe national), agence à Rennes — Montauban-de-Bretagne — pas d'e-mail public trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s105","n0":105,"o":"Riot","e":"ben@tryriot.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s106","n0":106,"o":"Robben System","e":"bretagne@robben.fr","s":"REFUS","d":"","n":"Poste pourvu","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s107","n0":107,"o":"Rubycat","e":"commercial@rubycat.eu","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s108","n0":108,"o":"Safran Data Systems","e":"contact@safran-datasystems.com","s":"À FAIRE SUR SITE","d":"","n":"https://www.safran-group.com/","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s109","n0":109,"o":"SCC France","e":"contact@fr.scc.com","s":"À FAIRE SUR SITE","d":"2026-09-27","n":"https://france.scc.com/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s110","n0":110,"o":"SEC-IT","e":"recrutement@sec-it.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s111","n0":111,"o":"Secure-IC","e":"contact@secure-ic.com","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s112","n0":112,"o":"Sekoia","e":"contact@sekoia.io","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s113","n0":113,"o":"Sekost","e":"contact@sekost.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s114","n0":114,"o":"SERMA Safety & Security","e":"contact-s3@serma.com","s":"REFUS","d":"2026-09-10","n":"En vieile","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s115","n0":115,"o":"Shadline","e":"contact@shadline.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s116","n0":116,"o":"Sinari","e":"contact@sinari.com","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s117","n0":117,"o":"SIT","e":"contact@sit.bzh","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Infogérance, admin réseaux, cybersécurité, sauvegardes — Saint-Grégoire","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s118","n0":118,"o":"SNCF Gares & Connexions","e":"alternance.sncf@sncf.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s119","n0":119,"o":"Société Générale – Centre de services informatiques","e":"alternance.rennes@socgen.com","s":"À FAIRE SUR SITE","d":"","n":"https://careers.societegenerale.com/?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s120","n0":120,"o":"Spie","e":"","s":"À FAIRE SUR SITE","d":"","n":"https://www.join.spie-job.com/accueil.aspx?LCID=1036&utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s121","n0":121,"o":"St Bernard PC","e":"contact@stbernardpc.com","s":"À RENVOYER","d":"2026-09-27","n":"Dépannage, maintenance, réseaux — priorité secondaire","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s122","n0":122,"o":"Sylink Technologie","e":"contact@sylink.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s123","n0":123,"o":"Synacktiv","e":"apply@synacktiv.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s124","n0":124,"o":"Synetis","e":"contact@synetis.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s125","n0":125,"o":"Systancia","e":"emploi@systancia.fr","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s126","n0":126,"o":"Tertronic Informatique","e":"","s":"À FAIRE SUR SITE","d":"","n":"Vente, intégration, maintenance réseaux informatiques depuis 1997 — Breteil (~25 min de Rennes) — pas d'e-mail public trouvé","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s127","n0":127,"o":"Thales – Division Sécurité","e":"alternance.thales.rennes@thalesgroup.com","s":"À FAIRE SUR SITE","d":"","n":"https://careers.thalesgroup.com/fr/fr/stage-alternance?utm_source=chatgpt.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s128","n0":128,"o":"Ubisoft","e":"hr_bg@ubisoft.com","s":"À RENVOYER","d":"","n":"recruitment.rennes@ubisoft.com invalide — adresse alternative trouvée : hr_bg@ubisoft.com","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s129","n0":129,"o":"Uptime","e":"contact@up-time.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s130","n0":130,"o":"VFLIT – Vous faciliter l’IT","e":"info@vflit.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Infogérance, réseaux, télécoms, sécurité","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s131","n0":131,"o":"Wallack","e":"contact@wallack.fr","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s132","n0":132,"o":"Wallix","e":"info@wallix.com","s":"REFUS","d":"2026-09-10","n":"En veille — annonce sur le site","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s133","n0":133,"o":"WAN Pulse","e":"info@wan-pulse.com","s":"ENVOYÉ — OK","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"2026-09-20","d2":"2026-10-05","d3":"","r1":"2026-09-30","r2":"2026-10-05","r3":""},{"id":"s134","n0":134,"o":"Wing IT","e":"contact@wing-it.fr","s":"REFUS","d":"2026-09-10","n":"Envoi du 10/09/2026 sans problème","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s135","n0":135,"o":"YesWeHack","e":"contact@yeswehack.com","s":"ENVOYÉ — OK","d":"","n":"https://www.welcometothejungle.com/en/companies/yeswehack/jobs","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""},{"id":"s136","n0":136,"o":"Younup","e":"helloyou@younup.fr","s":"ENVOYÉ — OK","d":"2026-09-27","n":"Envoi du 27/09/2026 sans problème","d1":"2026-10-07","d2":"2026-10-22","d3":"","r1":"","r2":"","r3":""},{"id":"s137","n0":137,"o":"Zama","e":"recrutement@zama.ai","s":"À RENVOYER","d":"","n":"recrutement@zama.io invalide (mauvais domaine) — bonne adresse : recrutement@zama.ai","d1":"","d2":"","d3":"","r1":"","r2":"","r3":""}];
+const SV_MAILS = [{"subject": "Suivi de candidature – BTS SIO SISR – Septembre 2027", "body": "Bonjour,\n\nJe me permets de revenir vers vous concernant ma candidature spontanée pour une alternance en BTS SIO SISR à partir de septembre 2027.\n\nJe souhaitais savoir si vous aviez pu prendre connaissance de ma candidature et de mon CV.\n\nJe reste bien entendu disponible pour échanger avec vous ou vous transmettre toute information complémentaire.\n\nJe vous remercie pour votre attention.\n\nCordialement,\nSimon JUTGÉ\nTerminale STI2D\nBTS SIO SISR en alternance – rentrée 2027\nsimon.jutge@free.fr\nhttp://simon.jutge.free.fr"}, {"subject": "Suivi de candidature – Alternance BTS SIO SISR – Septembre 2027", "body": "Bonjour,\n\nJe me permets de revenir vers vous concernant ma candidature pour une alternance en BTS SIO SISR à partir de septembre 2027.\n\nJe souhaitais savoir si vous aviez eu l’occasion de prendre connaissance de mon profil et si une possibilité d’alternance pourrait être envisagée au sein de votre entreprise.\n\nJe reste disponible pour échanger avec vous et vous présenter plus précisément mon projet.\n\nJe vous remercie pour votre attention.\n\nCordialement,\nSimon JUTGÉ\nTerminale STI2D\nBTS SIO SISR en alternance – rentrée 2027\nsimon.jutge@free.fr\nhttp://simon.jutge.free.fr"}, {"subject": "Nouvelle prise de contact – Alternance BTS SIO SISR – Septembre 2027", "body": "Bonjour,\n\nJe me permets de reprendre contact avec vous concernant ma recherche d’une alternance en BTS SIO SISR à partir de septembre 2027.\n\nJe souhaitais savoir si votre entreprise pourrait envisager l’accueil d’un alternant pour la rentrée 2027.\n\nJe reste bien entendu disponible pour vous transmettre mon CV ou échanger avec vous afin de vous présenter mon projet.\n\nJe vous remercie pour votre attention.\n\nCordialement,\nSimon JUTGÉ\nTerminale STI2D\nBTS SIO SISR en alternance – rentrée 2027\nsimon.jutge@free.fr\nhttp://simon.jutge.free.fr"}];
+const SV_STATUTS = ['À ENVOYER','ENVOYÉ — OK','À L’ÉTUDE','À RENVOYER','À FAIRE SUR SITE','EN VEILLE','ENTRETIEN','ACCEPTÉ','ADRESSE INVALIDE','REFUS'];
+const SV_COL = {'À ENVOYER':'#f59e0b','ADRESSE INVALIDE':'#f97316','ENVOYÉ — OK':'#3ddc8c','À L’ÉTUDE':'#4fc8d1','À RENVOYER':'#e8b339','À FAIRE SUR SITE':'#a78bfa','EN VEILLE':'#94a3b8','ENTRETIEN':'#60a5fa','ACCEPTÉ':'#22c55e','REFUS':'#e2504f'};
+const SV_ACTIF = ['ENVOYÉ — OK','À L’ÉTUDE'];   // statuts qui déclenchent des relances
+const SV_J = [10,25,40];
+let svView = 'ann', svFilter = {q:'', st:'all', due:false}, svEditId = null;
+const pad2 = n => String(n).padStart(2,'0');
+const isoOf = d => d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const todayISO = () => isoOf(new Date());
+const addDays = (iso,n) => { const d = new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return isoOf(d); };
+const diffDays = (a,b) => Math.round((new Date(a+'T12:00:00') - new Date(b+'T12:00:00'))/864e5);
+const frD = iso => iso && iso!=='x' ? iso.split('-').reverse().join('/') : '—';
+const $id = id => document.getElementById(id);
+const svList = () => Array.isArray(suivi) ? suivi : SUIVI_SEED;
+function ensureSuivi(){ if(!Array.isArray(suivi)){ suivi = JSON.parse(JSON.stringify(SUIVI_SEED)); scheduleSave(); } return suivi; }
+
+/* ---------- Niveau : « accessible Bac » calculé, plus de confiance aveugle au modèle ---------- */
+const nrm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const HIGH_RX = /ingenieur|master|mastere|\bm[12]\b|licence|bachelor|\bmba\b|bac\s*\+\s*[3-8]\b|\bbut\s*3\b|doctorat|\bl3\b/;
+function bacAuto(it){
+  const poste = nrm(it.poste), cible = nrm(it.niveauCible), niv = nrm([it.niveau, it.niveauCible].join(' | '));
+  if(HIGH_RX.test(poste)) return false;                                   // intitulé « Ingénieur… », « Master… »
+  if(HIGH_RX.test(niv)) return /\bbac\b\s*(?:a|au|-|–|—)\s*bac\s*\+/.test(niv) && !HIGH_RX.test(cible); // seulement « Bac à Bac+N »
+  if(/\bbac\b(?!\s*\+)|niveau bac|sti2d|post[- ]?bac/.test(niv)) return true;
+  if(/bac\s*\+\s*[1-2]\b/.test(niv)) return /(vise|prepar|entree|rentree|debutant|bts sio)/.test(niv); // Bac+2 exigé = déjà diplômé → non
+  return !!it.accessibleBac;                                              // aucune info de niveau : on garde l'avis initial
+}
+const isBacOk = it => it._bacManual ? !!it.accessibleBac : bacAuto(it);
+
+/* ---------- Doublons : même employeur + même famille de poste + même niveau ---------- */
+const GEN_W = new Set('alternant alternante alternance apprenti apprentie apprentissage contrat bts sio sisr en de du des la le les et pour un une a au aux h f e ne dans sur par'.split(' '));
+const coreTok = p => nrm(p).replace(/[·•]\s*(?:ne|e)\b/g,'').split(/[^a-z0-9]+/).filter(w=>w && !GEN_W.has(w)).map(w=>w.length>3 ? w.replace(/[sx]$/,'') : w);
+const empKey = e => nrm(e).replace(/[^a-z0-9 ]/g,' ').replace(/\b(sas|sarl|sa|sasu|eurl|groupe|group|france|the)\b/g,' ').replace(/\s+/g,'') || nrm(e).replace(/\W/g,'');
+const ANON_RX = /non communiqu|confidentiel|anonyme|partenaire|secteur|entreprise (?:du|de|dans)/;
+function lvlRank(it){
+  if(isBacOk(it)) return 0;
+  const t = nrm([it.niveau,it.niveauCible,it.poste].join(' ')), m = t.match(/bac\s*\+\s*(\d)/g);
+  return m ? Math.max(...m.map(x=>+x.replace(/\D/g,''))) : (HIGH_RX.test(t) ? 5 : 2);
+}
+const lieuTok = l => nrm(l).split(/[^a-z]+/).filter(w=>w.length>2);
+function sameJob(a,b){
+  if(a.lien && a.lien!=='#' && a.lien===b.lien) return true;
+  if(lvlRank(a)!==lvlRank(b) || (a.cycle && b.cycle && a.cycle!==b.cycle)) return false;   // niveau ou année différents → annonces distinctes
+  const la = lieuTok(a.lieu), lb = lieuTok(b.lieu); if(la.length && lb.length && !la.some(w=>lb.includes(w))) return false;
+  const ea = empKey(a.entreprise), eb = empKey(b.entreprise); if(!ea || !eb) return false;
+  const ta = coreTok(a.poste), tb = coreTok(b.poste);
+  if(ANON_RX.test(nrm(a.entreprise)) || ANON_RX.test(nrm(b.entreprise)))                    // employeur non nommé : seules les annonces strictement identiques fusionnent
+    return ea===eb && ta.length>0 && ta.slice().sort().join()===tb.slice().sort().join() && nrm(a.missions||'').slice(0,120)===nrm(b.missions||'').slice(0,120);
+  if(!(ea===eb || (ea.length>=5 && eb.length>=5 && (ea.includes(eb) || eb.includes(ea))))) return false;
+  if(!ta.length || !tb.length) return true;                                                 // intitulé générique (« Alternant apprenti ») du même employeur
+  const [s,l] = ta.length<=tb.length ? [new Set(ta),new Set(tb)] : [new Set(tb),new Set(ta)];
+  const incl = [...s].every(w=>l.has(w));
+  return incl && (s.size===l.size || (s.size>=2 && l.size-s.size<=1));
+}
+const findDup = (it, pool) => pool.find(x => x.id!==it.id && sameJob(x,it));
+function dedupeExisting(){
+  const isBase = x => BASE_LISTINGS.some(b=>b.id===x.id);
+  const score = x => (x.email?3:0)+(x.lienConsultable!==false?2:0)+(x.lien&&x.lien!=='#'?1:0)+Math.min(2,(x.missions||'').length/200)+(isBase(x)?5:0)+(coreTok(x.poste).length?0:-2);
+  const keep = [], removed = [];
+  allListings().sort((a,b)=>score(b)-score(a)).forEach(x=>{ const d = findDup(x, keep); if(d) removed.push([x,d]); else keep.push(x); });
+  removed.forEach(([x,d])=>{
+    const sx = getState(x.id), sd = getState(d.id);
+    if(sd.status==='repérer' && sx.status!=='repérer') itemStates[d.id] = {...sx};
+    trash.unshift({ item:{...x}, deletedAt:Date.now(), wasBase:isBase(x), wasEditedBase:!!x._editedBase, reason:'doublon' });
+    const i = customListings.findIndex(y=>y.id===x.id); if(i!==-1) customListings.splice(i,1);
+    if(isBase(x) && !hiddenIds.includes(x.id)) hiddenIds.push(x.id);
+    delete itemStates[x.id];
+  });
+  if(removed.length){ trash.length = Math.min(trash.length, TRASH_CAP + removed.length); scheduleSave(); renderAll(); updateTrashBadge(); }
+  return removed;
+}
+const dedupeReport = r => r.length ? r.length+' doublon(s) fusionné(s) (restaurables dans la corbeille) :\n'+r.map(([x,d])=>'• '+x.entreprise+' — « '+x.poste+' » ≈ « '+d.poste+' »').join('\n') : 'Aucun doublon détecté.';
+
+/* ---------- Relances ---------- */
+function svRelances(c){
+  if(!SV_ACTIF.includes(c.s) || !c.d) return [];
+  return [1,2,3].map(k => { const r = c['r'+k]||null; return { k, due: c['d'+k] || addDays(c.d, SV_J[k-1]), done: r && r!=='x' ? r : null, skipped: r==='x' }; });
+}
+function svNext(c){                      // étape à envoyer maintenant = la plus avancée échue et non traitée
+  const t = todayISO(), rs = svRelances(c); let pick = null;
+  rs.forEach(r => { if(!r.done && !r.skipped && r.due<=t) pick = r; });
+  if(!pick || rs.some(r => r.k>pick.k && r.done)) return null;
+  return { ...pick, late: diffDays(t, pick.due) };
+}
+const svDue = () => svList().map(c=>({c, r:svNext(c)})).filter(x=>x.r).sort((a,b)=>b.r.late-a.r.late);
+function svUpcoming(){
+  const t = todayISO(), lim = addDays(t,30), out = [];
+  svList().forEach(c => {
+    svRelances(c).forEach(r => { if(!r.done && !r.skipped && r.due>t && r.due<=lim) out.push({c, txt:'R'+r.k+' (J+'+SV_J[r.k-1]+')', date:r.due}); });
+    const m = /retenter en (\d{2})\/(\d{4})/.exec(c.n||''); if(m){ const d = m[2]+'-'+m[1]+'-01'; if(d>t && d<=lim) out.push({c, txt:'Reprise prévue', date:d}); }
+  });
+  return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function svReprises(){ const t = todayISO(); return svList().filter(c=>{ const m = /retenter en (\d{2})\/(\d{4})/.exec(c.n||''); return m && (m[2]+'-'+m[1]+'-01')<=t && c.s!=='ACCEPTÉ'; }); }
+function svBadges(n){
+  const b = $id('svTabBadge'), bell = $id('svBellN');
+  if(b){ b.textContent = n || ''; b.style.display = n ? '' : 'none'; }
+  if(bell){ bell.textContent = n; $id('svBell').classList.toggle('on', n>0); }
+}
+const svSave = () => { scheduleSave(); renderSuivi(); if($id('svPop').classList.contains('open')) svPopup(true); };
+
+/* ---------- Tableau de bord ---------- */
+function renderSuivi(){
+  const list = svList(), due = svDue(); svBadges(due.length);
+  if(svView!=='suivi') return;
+  const cnt = {}; SV_STATUTS.forEach(s=>cnt[s]=0); list.forEach(c=>{ cnt[c.s] = (cnt[c.s]||0)+1; });
+  const tot = list.length, wait = cnt['ENVOYÉ — OK']+cnt['À L’ÉTUDE'], pct = n => tot ? Math.round(100*n/tot)+' %' : '0 %';
+  const kpi = [['Candidatures',tot,'#e7ecec'],['En attente de réponse',wait,'#3ddc8c'],['Relances à faire',due.length,due.length?'#e2504f':'#3ddc8c'],['À envoyer / renvoyer',cnt['À ENVOYER']+cnt['À RENVOYER'],'#f59e0b'],['Refus',cnt['REFUS']+' · '+pct(cnt['REFUS']),'#e2504f'],['À faire sur site',cnt['À FAIRE SUR SITE'],'#a78bfa'],['En veille',cnt['EN VEILLE'],'#94a3b8'],['Entretiens / accepté',cnt['ENTRETIEN']+cnt['ACCEPTÉ'],'#60a5fa']];
+  const up = svUpcoming().slice(0,8), rep = svReprises(), grpHtml = svGroupsHtml();
+  const q = nrm(svFilter.q), dueIds = new Set(due.map(x=>x.c.id));
+  const rows = list.filter(c => (svFilter.st==='all'||c.s===svFilter.st) && (!svFilter.due||dueIds.has(c.id)) && (!q||nrm(c.o+' '+(c.e||'')+' '+(c.n||'')).includes(q)));
+  const chip = (c) => svRelances(c).map(r => { const late = !r.done && !r.skipped && r.due<=todayISO();
+    return `<span class="sv-chip ${r.done?'ok':r.skipped?'':late?'late':''}" title="${r.done?'Faite le '+frD(r.done):'Échéance '+frD(r.due)}">R${r.k} ${r.done?'✓ '+frD(r.done).slice(0,5):r.skipped?'—':frD(r.due).slice(0,5)}</span>`; }).join('');
+  $id('viewSuivi').innerHTML = `
+  <div class="sv-kpis">${kpi.map(k=>`<div class="sv-kpi" style="--c:${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('')}</div>
+  <div class="sv-panel"><h3>Répartition par statut</h3>${SV_STATUTS.filter(s=>cnt[s]).map(s=>`<div class="sv-bar"><span>${s}</span><i style="--w:${tot?100*cnt[s]/tot:0}%;--c:${SV_COL[s]}"></i><em>${cnt[s]}</em></div>`).join('')}</div>
+  <div class="sv-panel"><h3>🔔 Relances à faire (${due.length}) <button class="btn secondary" data-sv="popup">Ouvrir le pop-up</button></h3>${due.length?due.slice(0,5).map(x=>`<div class="sv-line"><b>${escapeHtml(x.c.o)}</b> — R${x.r.k} (J+${SV_J[x.r.k-1]}) ${x.r.late>0?'en retard de '+x.r.late+' j':'à faire aujourd’hui'}</div>`).join('')+(due.length>5?`<div class="sv-line">… et ${due.length-5} autres</div>`:''):'<div class="sv-line">Rien à relancer aujourd’hui 🎉</div>'}
+  ${rep.length?`<div class="sv-line sv-warn">📅 Reprise de contact due : ${rep.map(c=>escapeHtml(c.o)).join(', ')}</div>`:''}</div>
+  ${grpHtml}
+  <div class="sv-panel"><h3>À venir (30 jours)</h3>${up.length?up.map(u=>`<div class="sv-line">${frD(u.date)} · <b>${escapeHtml(u.c.o)}</b> — ${u.txt}</div>`).join(''):'<div class="sv-line">Aucune échéance dans les 30 prochains jours.</div>'}</div>
+  <div class="sv-tools"><input id="svQ" type="search" placeholder="Rechercher (organisme, e-mail, info)…" value="${escapeHtml(svFilter.q)}"><select id="svSt"><option value="all">Tous les statuts</option>${SV_STATUTS.map(s=>`<option ${svFilter.st===s?'selected':''}>${s}</option>`).join('')}</select>
+  <label class="chk"><input type="checkbox" id="svDue" ${svFilter.due?'checked':''}> Relances dues</label><button class="btn primary" data-sv="add">+ Candidature</button><button class="btn ghost" data-sv="cv">📎 CV</button><button class="btn ghost" data-sv="ads" title="Ajoute aux annonces les entreprises du suivi qui n’y sont pas">↔ Entreprises → annonces</button><button class="btn secondary" data-sv="xlsx">⬇ Excel</button><button class="btn ghost" data-sv="csv">⬇ CSV</button></div>
+  <div class="sv-count">${rows.length} / ${tot} candidature(s)</div>
+  <div class="sv-scroll"><table class="sv-table"><thead><tr><th>N°</th><th>Organisme</th><th>E-mail</th><th>Statut</th><th>Envoi</th><th>Relances</th><th>Info</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr data-id="${c.id}"><td>${c.n0||''}</td><td><b>${escapeHtml(c.o)}</b></td><td>${c.e?`<a href="mailto:${escapeHtml(c.e)}">${escapeHtml(c.e)}</a>`:'—'}</td>
+  <td><select data-sv="st" style="--c:${SV_COL[c.s]||'#888'}">${SV_STATUTS.map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${frD(c.d)}</td><td class="sv-rel">${chip(c)||'—'}</td><td class="sv-info">${escapeHtml((c.n||'').slice(0,140))}</td><td class="sv-act">${svStage(c)===0&&(!c.e||c.s==='À FAIRE SUR SITE')?'<button data-sv="site" title="Ouvrir le site (texte copié)">🌐</button>':''}${svStage(c)===0?'<button data-sv="done" title="Marquer comme fait">✅</button>':''}${svStage(c)!==null?'<button data-sv="mail" title="Envoyer / relancer">✉️</button>':''}<button data-sv="edit" title="Modifier">✏️</button><button data-sv="del" title="Supprimer">🗑️</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function setView(v){
+  svView = v;
+  $id('viewAnn').style.display = v==='ann' ? '' : 'none'; $id('viewSuivi').style.display = v==='suivi' ? '' : 'none';
+  document.querySelectorAll('.sv-tab').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  if(v==='suivi') renderSuivi(); window.scrollTo(0,0);
+}
+
+/* ---------- Pop-up de relance ---------- */
+function svPopup(force){
+  const due = svDue(); if(!due.length && !force) return;
+  $id('svPopN').textContent = due.length;
+  $id('svPopList').innerHTML = due.length ? due.map(({c,r}) => `<div class="sv-item" data-id="${c.id}" data-k="${r.k}"><div class="sv-it-h"><b>${escapeHtml(c.o)}</b><span class="sv-chip ${r.late>14?'late':''}">R${r.k} · J+${SV_J[r.k-1]} · ${r.late>0?'+'+r.late+' j':'aujourd’hui'}</span></div>
+    <div class="sv-it-s">${escapeHtml(c.e||'pas d’e-mail — via le site')} · envoyée le ${frD(c.d)}</div>
+    <div class="sv-it-a"><button class="btn secondary" data-sv="mail">✉️ Préparer</button><button class="btn primary" data-sv="done">✅ Fait</button><button class="btn ghost" data-sv="snooze">🕒 +7 j</button></div></div>`).join('') : '<p class="sv-line">Aucune relance à faire 🎉</p>';
+  $id('svPop').classList.add('open');
+}
+const svClose = () => $id('svPop').classList.remove('open');
+function svMail(c,k){ const m = k===0 ? SV_FIRST : SV_MAILS[k-1]; return { s:m.subject, b:m.body }; }
+
+/* ---------- Édition ---------- */
+function svOpenEdit(id){
+  svEditId = id; const c = id ? svList().find(x=>x.id===id) : {o:'',e:'',s:'À ENVOYER',d:'',n:''};
+  $id('svEdTitle').textContent = id ? 'Modifier la candidature' : 'Nouvelle candidature';
+  $id('sv-o').value = c.o; $id('sv-e').value = c.e||''; $id('sv-d').value = c.d||''; $id('sv-n').value = c.n||'';
+  $id('sv-s').innerHTML = SV_STATUTS.map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('');
+  $id('svEd').classList.add('open');
+}
+function svSaveEdit(){
+  const o = $id('sv-o').value.trim(); if(!o){ alert('Merci de renseigner l’organisme.'); return; }
+  ensureSuivi(); const f = { o, e:$id('sv-e').value.trim(), s:$id('sv-s').value, d:$id('sv-d').value||'', n:$id('sv-n').value.trim() };
+  if(svEditId){ const c = suivi.find(x=>x.id===svEditId); if(c.d!==f.d){ c.d1=c.d2=c.d3=''; c.r1=c.r2=c.r3=''; } Object.assign(c,f); }
+  else suivi.push({ id:'s'+Date.now(), n0:(Math.max(0,...suivi.map(x=>x.n0||0))+1), d1:'',d2:'',d3:'',r1:'',r2:'',r3:'', ...f });
+  suivi.sort((a,b)=>a.o.localeCompare(b.o,'fr',{sensitivity:'base'})); $id('svEd').classList.remove('open'); svSave();
+}
+function svTable(){
+  const H = ['N°','Organisme','Adresse e-mail','Statut','Date envoi','Action / info','Suivi 1 (J+10)','Suivi 2 (J+25)','Suivi 3 (J+40)','Relance 1','Relance 2','Relance 3'];
+  const R = svList().map((c,i)=>[c.n0||i+1,c.o,c.e||'',c.s,frD(c.d)==='—'?'':frD(c.d),c.n||'',...[1,2,3].map(k=>c['d'+k]?frD(c['d'+k]):(c.d&&SV_ACTIF.includes(c.s)?frD(addDays(c.d,SV_J[k-1])):'')),...[1,2,3].map(k=>c['r'+k]&&c['r'+k]!=='x'?frD(c['r'+k]):'')]);
+  return [H,R];
+}
+function svCsv(){
+  const [H,R] = svTable();
+  triggerFileDownload(new Blob(['\ufeff'+[H,...R].map(r=>r.map(csvEscape).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'}), 'suivi-candidatures-simon-'+fileStamp()+'.csv');
+}
+const SV_LEG = [['À ENVOYER','Candidature à envoyer (premier envoi par e-mail)'],['ENVOYÉ — OK','Candidature envoyée : relances J+10, J+25 puis J+40 comptées depuis la date d’envoi'],['À L’ÉTUDE','En cours d’étude par l’entreprise : mêmes relances'],['À RENVOYER','À renvoyer (adresse corrigée ou envoi à refaire)'],['À FAIRE SUR SITE','À déposer sur le site de l’entreprise : texte du premier envoi à coller'],['EN VEILLE','Pas de relance automatique : reprise de contact indiquée dans la colonne Action / info (ex. « à retenter en 03/2027 »)'],['ENTRETIEN','Entretien obtenu'],['ACCEPTÉ','Alternance acceptée'],['ADRESSE INVALIDE','Adresse e-mail rejetée'],['REFUS','Refus reçu']];
+function svXlsx(){
+  if(typeof XLSX==='undefined'){ svToast('Module Excel indisponible (connexion requise) — export CSV à la place.'); svCsv(); return; }
+  const [H,R] = svTable(), wb = XLSX.utils.book_new();
+  const add = (rows,name,w) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = w.map(x=>({wch:x})); XLSX.utils.book_append_sheet(wb,ws,name); };
+  add([H,...R],'Suivi',[5,34,34,18,12,50,14,14,14,12,12,12]);
+  add([['Statut','Signification'],...SV_LEG],'Légende',[20,90]);
+  add([['Étape','Quand','Objet','Message'],['1er envoi / site','Première candidature, par e-mail ou sur le site',SV_FIRST.subject,SV_FIRST.body],...SV_MAILS.map((m,i)=>['Relance '+(i+1),'J+'+SV_J[i]+' après l’envoi',m.subject,m.body])],'Mails relances',[16,28,60,110]);
+  add([['Étape','Date de relance','Lot','Destinataires','Cci (à coller dans le champ copie cachée)'],...svGroups().map(g=>[g.k===0?'Envoi initial':'Relance '+g.k,g.k===0?'à envoyer':frD(g.due),g.part,g.items.length,g.items.map(x=>x.e).join('; ')])],'Groupes Cci',[16,16,8,14,120]);
+  triggerFileDownload(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'suivi-candidatures-simon-'+fileStamp()+'.xlsx');
+}
+
+/* ---------- Envoi : 1er envoi / site / relances / groupes Cci / mails personnalisés ---------- */
+const SV_ME = { nom:'Simon JUTGÉ', mail:'simon.jutge@free.fr' };
+const SV_FIRST = {"subject": "Candidature spontanée – Alternance BTS SIO SISR – Rentrée 2027", "body": "Madame, Monsieur,\n\nJe suis actuellement en Terminale STI2D et je souhaite poursuivre mes études dans le domaine de l’informatique.\n\nÀ la rentrée 2027, je souhaite intégrer un BTS SIO, option SISR, en alternance, avec l’objectif de développer progressivement mes compétences dans les domaines des systèmes, des réseaux et de la cybersécurité.\n\nJe recherche une entreprise qui pourrait m’accompagner dans cette première étape de mon parcours et me permettre de découvrir concrètement le monde professionnel tout en acquérant une première expérience dans l’informatique.\n\nJe suis encore au début de mon parcours, mais j’aime apprendre et comprendre comment fonctionnent les technologies que j’utilise. En parallèle de mes études, je développe notamment CyberQuest, un projet personnel de sensibilisation à la cybersécurité sous forme de jeu, que je construis et fais évoluer avec l’aide d’outils d’intelligence artificielle.\n\nCe projet me permet d’apprendre par moi-même, d’expérimenter de nouvelles technologies et de confirmer mon envie de construire progressivement mon avenir dans les métiers de l’informatique.\n\nJe ne recherche pas simplement une entreprise pour valider un diplôme : je souhaite avant tout apprendre auprès de professionnels, m’investir dans les missions qui me seront confiées et devenir progressivement utile à l’équipe qui m’accueillera.\n\nVous trouverez mon CV en pièce jointe. Vous pouvez également découvrir mon parcours et mes projets sur mon portfolio :\nsimon.jutge.free.fr\n\nJe serais heureux de pouvoir échanger avec vous afin de vous présenter plus en détail mon parcours et ma motivation.\n\nJe vous remercie pour l’attention portée à ma candidature.\n\nCordialement,\n\nSimon JUTGÉ\nTerminale STI2D\nRecherche d’alternance – BTS SIO SISR – Rentrée 2027\nPortfolio : http://simon.jutge.free.fr\nTél. : 07.66.32.08.68"};
+/* Écoles où Simon est déjà admis (ENI, Ynov, AFTEC, ESGI) dissociées · partenaires étiquetés CFA · entreprises du suivi → annonces · ouverture du site · CV */
+const ECOLES_OK_RX = /\b(eni|ynov|aftec|esgi)\b/, CFA_RX = /\b(aftec|eni|ynov|esgi|mydigitalschool|my digital school|esup|cma formation|pole bts)\b/;
+const isEcoleOk = it => ECOLES_OK_RX.test(nrm((it.cfa||'')+' '+(it.entreprise||'')));
+function svTagCfa(){ let n = 0; allListings().forEach(it => { if(!it.cfa && it.entreprise && CFA_RX.test(nrm(it.entreprise))){ it.cfa = it.entreprise; n++; } }); return n; }
+function svSyncAds(){
+  ensureSuivi(); const have = allListings(), ids = new Set(have.map(x=>x.id)), keys = have.flatMap(x=>[x.entreprise,x.cfa]).map(empKey).filter(Boolean); let n = 0;
+  suivi.forEach(c => {
+    const k = empKey(c.o), id = 'suivi-'+c.id;
+    if(!k || ids.has(id) || keys.some(x => x===k || (x.length>=5 && k.length>=5 && (x.includes(k) || k.includes(x))))) return;
+    customListings.push({ id, ref:null, poste:'Candidature spontanée — alternance BTS SIO SISR', option:'', entreprise:c.o, cfa:CFA_RX.test(nrm(c.o)) ? c.o : '', lieu:'Rennes (35)', niveau:'', accessibleBac:true, salaire:'', datePublication:c.d||todayISO(), echeance:'', debut:'', email:c.e||null, telephone:null, lien:svUrl(c)||'#', lienConsultable:false, secteur:'', cycle:'2027', missions:c.n||'', isImported:true, addedAt:Date.now() });
+    keys.push(k); n++; if(SV_ACTIF.includes(c.s)) itemStates[id] = { status:'envoyee', notes:'' };
+  });
+  if(n) scheduleSave(); return n;
+}
+function svAdsBtn(){ const n = svSyncAds(), t = svTagCfa(); renderAll(); svToast(n||t ? '✅ '+n+' entreprise(s) ajoutée(s) aux annonces'+(t ? ' · '+t+' école(s) étiquetée(s) CFA' : '') : 'Toutes les entreprises du suivi sont déjà dans les annonces.'); }
+/* Les annonces restent dans le scan : elles n'entrent au suivi que lorsque Simon a postulé (« Marquer envoyé » sur l'annonce, ou ligne ajoutée à la main).
+   Nettoyage de la version précédente, qui avait ajouté toutes les annonces accessibles en « À ENVOYER » : on retire ces lignes jamais envoyées. */
+function svUndoAutoAds(){
+  ensureSuivi(); let n = 0;
+  for(let i = suivi.length-1; i>=0; i--){
+    const c = suivi[i];
+    if(/^sa-/.test(c.id) && c.ad && ['À ENVOYER','À FAIRE SUR SITE'].includes(c.s) && !c.d){
+      if(getState(c.ad).status==='contacter') itemStates[c.ad] = { ...getState(c.ad), status:'repérer' };
+      suivi.splice(i,1); n++;
+    }
+  }
+  if(n) scheduleSave();
+  return n;
+}
+/* Candidatures déjà faites hors application (LinkedIn…) : ajoutées une seule fois au suivi, relances J+10 / J+25 / J+40 comme les autres */
+const SV_DEJA_ENVOYEES = [
+  { id:'sl-fougeres-20261205', o:'Ville de Fougères', e:'', s:'ENVOYÉ — OK', d:'2026-12-05',
+    n:'Envoi du 05/12/2026 via LinkedIn — Administrateur systèmes et réseaux / Développeur Web (H/F), Direction Informatique — apprentissage 2 ans (BTS SIO ou TP Technicien supérieur systèmes et réseaux) — Fougères (35) — poste à pourvoir en décembre 2026' }
+];
+function svAddDejaEnvoyees(){
+  ensureSuivi(); let n = 0;
+  SV_DEJA_ENVOYEES.forEach(r => {
+    if(suivi.some(x=>x.id===r.id)) return;
+    suivi.push({ n0:Math.max(0,...suivi.map(x=>x.n0||0))+1, d1:addDays(r.d,SV_J[0]), d2:addDays(r.d,SV_J[1]), d3:addDays(r.d,SV_J[2]), r1:'', r2:'', r3:'', ...r }); n++;
+  });
+  if(n){ suivi.sort((a,b)=>a.o.localeCompare(b.o,'fr',{sensitivity:'base'})); scheduleSave(); }
+  return n;
+}
+const svSiteUrl = c => svUrl(c) || 'https://www.google.com/search?q='+encodeURIComponent(c.o+' alternance candidature spontanée');
+function svOpenSite(c){
+  (navigator.clipboard ? navigator.clipboard.writeText(SV_FIRST.body) : Promise.reject()).then(()=>svToast('📋 Texte copié — collez-le sur le site, puis cliquez sur ✅')).catch(()=>{});
+  window.open(svSiteUrl(c),'_blank','noopener');
+}
+const SV_CV_NAME = 'CV_Simon_JUTGE_Alternance_2027.pdf', SV_CV_B64 = 'JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0JpdHNQZXJDb21wb25lbnQgOCAvQ29sb3JTcGFjZSAvRGV2aWNlUkdCIC9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvSGVpZ2h0IDI3MCAvTGVuZ3RoIDQxMzAgL1N1YnR5cGUgL0ltYWdlIAogIC9UeXBlIC9YT2JqZWN0IC9XaWR0aCAyNzAKPj4Kc3RyZWFtCkdiIi9iNiszbWQlKVtEa1MsUFFeYC1FPmZYclc+XDhSclk4cW1TLSJaN08yKS9CYj1NYkhgXEJaN08yKS9CYj1NOTpsL2k4I2hRKkc8TiElW1opZjoyQ0A7Ulg/LCNtWSwnZD1HaDk6ZUFEPVZXQzFINy9jYDMxR2olPz4yTTBEK2A6Oj8tNFdBWipbb3JMNC0yUWlrMFIhQDVobD1BWVpQJW5MZD8tZk83RDwiNmdOSlZqQlglcCpfLyNiRVJoWSFzMm5fLHRRcSxyTltmNWtcSmtBMUxPcS5qaiZjVkU5TjNMZG0scmBVOThaUCw5QWNETCokXlhnRidtKTcvPlpSSiQiWUkvQDc0KW8/KUNeU01hQ01oa1E6PkZWYlMmMDdHPXJbNEInL3QtXFZYVStqZiNJW1RgNkZqWi42UWRzWztlRG1FSEM7WiRJQU5gRDs8SDRndFhvWl9LNUY+LGVWSGtpOG1cWCZqNT5vVVZXQVZqXDx1NDRRZ1JWXzNzNkM6IUY7NWtBQCExUkdkMSRibjwvJUQ1NHE4aThtXFgmajU+b1VWV0FWalw8dTQ0UWdSVl8zczZDOiFGOzVrQUAhMVJHZDEkYm48LyVENTRxOGk4bVxYJmo1Pm9VVldBVmpcPHU0NFFnUlYrYEhRK2NFOidqZ0k9UWVjSFZuY1Y0PiNTTDpqKEg0MWUqRkRdOS4yNCNfQSxRI2JfPilZLyZobWQpRmJdUFRMZG1HLUxNPFFdVUFCWlNyPVxbLz8kbz0hJi5bclpWJz0iMzxMVUVPUj1rMEMsLWNKKGZVaFRqQjo/KT0oI05EalxpbVxWbWhaTlNVImdHbV9RbD5DQEMyYldZMVt1Rj0nViFiKjxIYTxrJEgudD0vN2Q9bCtaU3RQSFNAPUpWRDU/VHMyTERiNWNbIjgpZU9KaEFDOW9pbG49NnRJO2YvPnVWRGBlLSJPREFKMzdVTGBESkhMOjlDU0lcTkRqXGltXFZtaFpOU1UiZ0dtX1FsPkNAQzJiV1kxO2sjcEpjSGZoaD0vPkQ1RzZzbDRbVzFTTU1IIXBOMCM7VmMyR1coJk9pbSJHLSRbX2lgaTZSITtMLHNmIk9EQUozLUAvSy5eKyZfaSZQXXBWc15FUWpuOCRTNFFnU0FlRDFoPF1cWnFHa0liWiVcc2puL2Y9T11GU0A9SlZHPms9Lkg/VFtlbzxyWihETWhEIm1rMkZ0NTUvTTxHWVJWbUZSSmE8KW8pMmheLEEnOHFuMVwnRG5fYUZidGQ9YG4kX2JVMEJbLFcnPWxIJEQ+YFA+cTpiMSdtZGs8OF5cTW9hMkVSJnVdXENHRV43O0NPOj80Vi1bZGZoP2tBLkM7XF4ubSlyOHUydWc/XzVxbzU1TV5xL1gyLTQtQkVRYjgmSWRgJkh0Zz41SG86Vjg2cDJCRSsyI1gvMkhlO107YSdJZUhRT1laZ25WNUdjMjJsIkMkXCMtNFNtckRPVzlRQEFPJ0JzOmU7ZmZ1PUxDKkY9XCxnT2BNbXJOU1MmXEpvUj1WNTw4L3FIIVNIXXIpYT1xU0NgOU5fcz9tazAvTlQ2bGM3RkJUOWgoSklzREJDQEkoMzFrUF1CNjc7aF1HRjdFJlNMUGJKTjA5S1BAbnVAJlxKb1I9VjU8OC9xSCFTSF1yKWE9cVNDYDlOX3M/bWswL05UNmxjN0ZCVDloKEpJc0RCQ0BJKDMxa1BdQjY3O2hdR0Y3RSZTTFBiSk4wOUtQQG51QCZcSm9SPVY1PDgvcUghU0hdcilhPXFTQ2A5TmUzXmhqO0VqbmUpT0ljY1k5ckdwYXMwWExwcz5mc0M2bz9mJFdyND1gJnNFVj9JcmhOckZxLDEiRCk3JT9Dak84JWIsUilsVykmZVNkJmIyW25xLVJTRGNdTDlda1pncj9KaE1JKE8ua19LU3A4Z0M1UVpsbV9jY1NtS1MzOEJgcFo3czVhS3RGTSZTS0c0aipjMiMtTSI3TjcpW2NibydsMl87VSxyJnA3Kzk6VT06YUltI2VSdD8rblM7Sy1YKDZQMEckcy8oMnVGUzM5RTtlMUI7Pk9nNjA6XiFHQWEsWUg9RWJvUzthZGFlNWI0XDI8cy9EOUJQWjZFU2ZjZTNwcjkkTk9EKltyVmZlYmJrIjg+PVRiZyRGaiwsJGhuLmZuMVBCYyckPG0uNGBpc3FqXWY/VT06YUltI2VSdD8rblM7Sy1YKDZQMEcnOmJOZ0pGUztAdXNdQmVRKVJvPEBlLTwjYWBCND09IW1XczAjayovbEdhXSdKMVI5MSc2XTNcZ0wzRyJJajE2b3ElLTw6OTxZKllKazowRkVeOUk5OCJNJiFrPWxmQkZeO2Nda0U7aSpWTEBSXWVTSD9tV3BQWj1hKjwkS1lWPTpyM1g/PSdvdEFYLiFjUSxuIm48V3Fsb1FeO01gPWYlUVwtMVtSXyd1QE5KalgkQnA8aUlFRU0qLEVbN0ldX2tILSdaPVwhKVoqXUpvQz5IWnFYOWVEM2tILU0kJDdnWypiaFM1WFZuUkApJ0IsQidvNGY1al5DbTo5Wk1tdT4hKWhIZUdmRmdtUWtNN2JlPDJMQlgya0xBPF8tNzg8P2FQNig7b3Blcyk0LjJKV0hSIUk4R0xwbjJoPGVgXiw0Q04oYy8pYVAzSF9mcE0yQWwobmh0aT00bTE+TjoqcT1ZaFQ0STxoPVs6OlJuOGVIUDFPS2VnTy0wN1E6LClscXM3Pi5kRmo4YHEtN3RtTTgiMC1mckxYPFpPTGpFXGBSJy5JSTZJLz0jaWNgKXJCXnVjKlxobmc+LURGRWZTRiddWm9XLkNKIjArXT9hZ0YqMV5xa1MnTnREUDM/XCpUPXJCLTNucy1eVDUxU1VkRltlTUheL1lvW2MpJ2VmM0N0Q1lNRlgjLmQtIzNfcVRSQVxYI1dqXURMcXBjSSg9IlwrczlNL1clMmJwWHVWRk1IIW9jWDdtbzRoN19dLllxJi1qWUxoPiUmdUckUURrPlNyK2RMW0ZsQCJMZUdPSUlkbSMkbklsWk1tNzcmZGZtUmpXQUo4RUtOVUg9KkRyaD4+RzFdLT0nQUg8bjM7OzxtVEprKSFAVTtMLHNZaE5vWDVwTztfUFhwRCM+Pzw/U2dQZSk0VkgiJ2ouPCpsYy9wRWBHZl4jKHJXLm1iX2hmQEJhMlY9KjJZcDpCZlFWbFcjRGU3UiRhMy1XWUNnbWtcQFM1WW4/LylvPkU0KW8+YWImXjxwcDhqJ2trTnAuMy40YF8pW0ZxbDFjQ005VDJsRWA+a0w9K2lNRSNoKjo+REFGbnNpWEo0WSxPSTNCTTUlYjAiZCNEPigmZUY2RG8uYnBiMGgzT1JQSCwwbGFjJy91aGo0UWs0K2NcYV0rYzsqL2JaTFhNYVJscjpdZ2M3SDlvREw1Vl1CYVUpOSZyOi44XkBPY2IzT3JDaD1cP08tMVcyKFVoPjlsamBPI11tV3IwOCZwWSUkZFBKX0dvIiQjaUdKMS5XTSotU01sJ15JNEghTSNwXTNcUjw2bHM6N29NImJVXVdNT3M/KkM7LitxTlssSDchbDs/PDc5dVkxSFonT1Uja1E0VktxLlk6RzNLZkJYb09hRmNJOVNkRCFSZitsLTZsWkpJYmo/XTstY05NUzpsXGFXVm90IWFBbmZaNVJrTjIvVzBBLSo3LjRfVDdjWyEoXF1qVSUjVlFARyU0bTFwYXBPXHQpUyRNVTJwNy5JImhAIk1ARHAkNWdmbExLJkdWQF9GXip0UzlCP3RrNmlrOGFfcWtnSS1TaXU4dU1ZRF5ubiFnV1JITTNrcS8pQ1lXXjJNMDpsZS0+Y1knO1ZQcTdcOi5ZQGwxLFxgMTsxa1BNLVhdVWg5IUBQbmIkTkR1KzRNN2JgRUgrY1Y6VWpFI0QsLVF1Kj84Iy8nV0xna2phRDMjY2YxWFViV29wUTNvJUhYcm9iKUQxbE01NFBdSmBaNV1nU0VlSE4lKGxZRGxMZjAyWCpyVCJnVDRDRW8rcjlAUVA1a0g/MyZnLjo+dSZwOUImcS5raSIySCJoNjclTC0icmBVTUxORSJjYUFyZm4xS19KVV1CQ0UiRGAnZzNnWmdbNWVuJD00YGhIYzIhTSowczZocThcIkIxOD8oXSxoViFILVhhTVpSPEUzTUUjcyw0WE1OSFM9YjRCOk8mS0hFVkFnSDlNRk0tNVByYHRuMy9BXm0rcT8lUilqPnRwNzRBKkk5Kzs+XUJfMStPbHVaLzQrImpBWEdGMyxmNC84NmNoWjc8cDRXMEMmU0xSOGEyQ0I7bzxbb1AkMUcyRWNKRGg7UDNDXFpTXDA8UFMhLydCRm45YWdwRV9JYEIiXitEL0FaQzZyZjZgZWo5PFosZio3V2hHZz1MaW5fVFZGK0lWb1YrTDszc0gyMFBZcWlWYUBaWCtTXVFKYWJWSiZjbkNucShFJ0NQMGhENFFraHBHamU6M09OYCNmT0JJMXVdX2lmPUlFO2tbPWcmOGk5Q1NJPF5aMyFcR3NPNE9bNlxDMlQoRE1zXV88Xio4N29PbmE9UC9LP04sdVpePm9JPlhPZFpFOXNwK2gsK0FtRiwxITo8ZnQ2Imw3YHBVKS0/dEEwWCVtPHJESiduOy8kYlQkLTFcLHVTXDtZK0Q1PThTQXFIQWpaZylaK21XUSUkWjZHYkU/NltecWUoTUBmZmdhLEFDYU9DYDRLRDRpbXF1YlcuNF9dbGkkSXJxM2g8c3JTU2IxKGFDXiRqYUt0L1JwP20rNE9nNjEjJCFuaCVXbWZZNWdZIyc9TUpPVmFNKi5oNkJDQEhlX24vIU1HMmhZQDxlT0VraFZGJHAnL3JebywsRXJebVM5OkNcOVhlYCtrOzxrR04udS1ibkkyYldBX0UkJzUmXDFTbkxQYFtHZnI0MycyLU82bjpVKCVJYGAnZm5sMUc9cU9ZTEdddE9cOj5AdFpNTkRTal0vdCJVaW9aKHVLTiZvSWgyL0hPMmc4SCVrXE9iJzxUZHRHRztrZUNkK1FFLFgzU3JtbXFzVGVUc0tgODxoNV1kaFZELVQ2PiU1TlhaQUJTXVh0LjJLWylKJj4nNF4wR14hKUMjYj5nK1stSEY/bkYhLmQmTlxbNkJbc1ldaTglKlIsJzo3SmRBaDdEXzdRMS83LUpHc1UvZ0FnSnAwLz1Mc1hocDcnIlZYIlJkdGJnUE9ObWtIKV87J3VATU9nLG90TmFqKyVNSFJqXGwybW1vVD9CXnFkKnFyXDxtcXVuMzcoYWouQjBHW2IjaT1DZWspIj1XRzBZRWg+N25OW1dRYytIUmQ/UjtcQDNaLEc+anRZaVxmQ0xsWiRpM25GIS8zOlcuJVNGNFRDLk1XITtiRDRaUjhBRVUmN11iU0FxUyhddDpZSz4nbU8qYEMvRztrZSM9ZEVXJVE9WDNiQVFiPTE9ZEVXJVE9WDNiQVFiPjZvMDQyRz42PX4+ZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQ29udGVudHMgMTAgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXSAvWE9iamVjdCA8PAovRm9ybVhvYi5iMjUxNmQxYmUwNTUyMzQxMGQ1NWRkNWE2MGJiYWE0YiA0IDAgUgo+Pgo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA5MDYxNTIxMTUrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA5MDYxNTIxMTUrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKENWIFNpbW9uIEp1dGdcMzUxIC0gQWx0ZXJuYW5jZSBDeWJlcnNcMzUxY3VyaXRcMzUxKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA2IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjQ5OQo+PgpzdHJlYW0KR2F1SE09YGBVXSZxOEg5a2JqQGQtJCcoQ2JlbUovN2tTJD44QlVAOlEpW15yIl9sblYrTyo3a1Z0Uy9MIi9JPks2ZGE8Vm4wSkFgY3NKYEdeMGg5Tl5UJSZLNmlcVDVwaUpmUWw3Y0tGMilRJkVmNU5xQDRuTFI/ai1La1tZTmAmN0UzV21pUmQ1OFA9SXVBUk5iJjs9L3Uvb0E1UEsrXXI1SnVsbVEwUXRndGErJ2hEZStYKGFdOU1jdVBtcSJUP0kzayZwbC9eSj9McSMsTkRNSDRTSnNqVmxBZ1NrRGFCOzhkS1xkJjxeRFZVbEFHV01bVTFgNzY/WUVWNkgsSixLRGdARXFkME1oJlkuai4pdCFiY2tiV1VjYXVeQCZFNiI5TltJYUJUP2lsNyFCUG9TdVA+dFBzUz4tZEVpTi5kVldiTUlFW0BQZmA0Y0ZRTVcySyE8KjNnKjNhOTZGP2hxQVhyPkgtJ0ZYPEJhQi5gW0FdZ0NLOVwiQy9gTGd0X0tiaFZTLVNAVF5rRG5WRScpSV9OXCZqIzhcOjJuV0dbVTpNXTxBJTw5cVlQKTlRdEtGMEI4LzduNE9GUjxlNHNATSExN3U+cic6JVgudFojUUYvZGlpZz9LZEw6Sj4xLzh0LUFVJDJiPVJqMlBAOVtLaVw+aSIxUTxLR2glQVwncD0yS3M6VlphbWJwYDdccywsSF0hUSomQkdrZnNNaFY0XyYtcmBlXzFdYkxoQGEyVEk7JGxKNjZQXlVJN2pxcT1DakhLXE03M1lrQFBqRDVtO0JHPGtKOkRcIWhJPlIuQD5kcFpGVFE8UlI5L2ZPOig3KUAxPU1BPHNuIWVBWE1nTShnQD1UVy5YVm07PzorTSlPQFZXak4qJGc/bkU3aHJyLl04Qkg3MSgyUiY+SF8iPXJNQi8zMlhBcFI7QWhQPVMhRHFZLFEpZW0/dEFmXTJMPl1WXU1GZCVeXzdBXGRUMXVkcjshKT9ONG5qSFNOMF4hYkdILWo2ZCoyMzE8Y3VUYy9YIkU7RjwmWFJXK29UYGNSSEM7Z19jK1xaKDg7RmBPT0g7WydtUyY0VVpZK0RNaVxZWiM3NE8oJUdVLHBkS1UvPTolKil1ZWdrWy1PWTExRHA8cGJRSnFgLl05Z1FxVzszZmA4TllUZUwmR01OKl9tR2ZEb00vXl1hQ0ViOHNHTV46Li5jaFRyRTFjV0hvPGRZaU9iI2NZIkhuLzpvNzM3QEhAWTlbLU0jcWwjXzwyQzROLE07MV91XiNwX0hPcidhRWBfdE1qVlJvXyhzKFExRlw1TXBqVmIsKClWc21PY2JsYTk9JDRXTjI3RnQwaGJUYD0taGkhJ1ZhYCxocW9hYVpxLVtgJFJsU1tIXWY2TmklTVcrIkZfMi5GOWIkbVldSENJcmVhIiVVNGJAVDwxJiksUFlqSCk2QlgwM1UzVyMlaVJXTVQhTk1TXDhORzZcPVw3dEsrJDNEZVZgMVVIQE1fJjxddCc+MEgkVlk4NGVLT15yOklKR25GUSwzUDpoNks4K3RxYDBrUzFbZjJyTXNEI0hhZD5VXTk/TD1FM3AmIWFeIl0rdFUrYThCXihQYVsjRm5oUXUjZGwuM1tvXUgiM2tIRmZrNTcoNVpqRzBmdDopPSdNbktDUC8uXC9xbU82KHRQcThLaGc2YXNLT10vc1MtTktcV0ouRjVhVzo2KCplUGIiSUBAbTtBSVVNbig9aC5VViFlQVYrODNPTyUrOVlpIzxxai9qNG5dcDs3Qiw2MTBeXT9qblM/IWNiXzFZPk8tV1I+WzghQEYyWDM0N0JkJitaXm9UcWYiIjEoWC4jMWc4XF9GNTNCLyM4X3BIVCJFaGkzUTspM3NFYk5hKGZaZENjaS0qMTQjYSYtRSw/P05UWVwwVkFodUQ2UyI/bGooJj0jRihyKEJOQi5ZXEdAOCxtX0UvWGUuMzwmZ1ZkcFBOai08NU5oKTlAS2MiZV0yTTVAIUFfXnE7PDEuZ20jSmM3MVoyNFhNPztLVGdfOC0/Y2dTQFhkcGY7WVM6UTw/OShAaUZnJUNLUVFRcFFjJi5WTWwwKUNSNCxITlhXcElTMC1SazozOE82Y1U9c3NEQ0JiVDkxbyFgKDFVZiI6VU5xY3FzWTJxJklJPUNINVhzKjlOSCMzVi9oTl05LXVGLm1eMCtUQDtYY2UmO0Z1UDtcLSFaWVVLUlxoUVV1PWwoUlcxYFhoL0NUKmwmVVYnP3MtOF1aUDRgO2E3ZXBkdEpgMTZyaWMnVC9JJipOSzUwRSprbTlZcDpbLmlANVQrIkVDQUxaO1xKMzIiRThzSV1BISooJFJtciFxJzJnUUtGKTcrJl03Pj1dbU1IUTJYXiIqLDhfMDB0X14tY0EnKURiZDxJXVEnZVJALVE/SUFhN15ZSFxMOkluPiE/U24ocjVWWGUtMWguJTAvVCtBaGBPWFZYWGEuaFtPMz8yZExNMCVnRSFGO2IpSHVnPkRZR1ZibiZncjJAW2tPXzAnZjBJUkdHZjZFVV5EQ0drT0BZKjY8OWw8SEs+ZyxBQTsiJGhlSj84KlYzWWcpZkk9MjBfR0R1ViZBJyZUP2tYOCdWNSM4XCliO3E/aWRWUFMqXDRYJywuYG0hI1JIXm0tXDRMcjpFNGZka1MwVlopaC8oWSgrXyNCPylIcEpnaVxcV1dMa2k4SlFYSjJnUCY9aChbYXM8K19XJ1hzYk9AIWdOb1BEVG8scCxuZUNHKXQ3QVkwcTJYP2g6VVpAVTYmI19uPGhDcUpUNkdAMidYNmQwKz9FM2Q5KDhyZEZIKD1EaW4/S1BmV1s5W0cyc1lxb1BwTV8+cWM5IjlcT21EZz5xR0xKLyEnbSxJaVlGKEhCPixiIzxySyk4PEhvI0ZYYVhbS2A5ZlBcQzMoX1onanUxVHE4dUJiJkpCZl85O2AsTXFkZEhuVDkiO2xATVZLSFUiKjZlYmM/dS8lLCdiZS0rOyRMU0BCR1dFIilPZkw7NyI+PUdCLGonSyN1SElNIiMmbC1sdGYycHNPbi41R1RSZS9KYjopSVNZLF1ZXDo9NF9JNVRJNixtWW5RV1VTOUpSKlddUkJqcDVDQlhiY28/Sl8rOWhuSU9OdCxQRWAycypHPj5XZEUxYjgqcGZlRShzO19FOVRHbC06WUYtYCsvcT5WSiNiKktlKiJSVVYwYWo6Lj0nYS1hNlZkNWpZUE1JUGpIKHFvW0kwMkEmIVNtXD42XC5NbSIhTztCSGNoM14xbURVP3BgQDVkOlksPl1RRF5yXnQsQDRUYjlUJiRnQydpcn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTEKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzMxIDAwMDAwIG4gCjAwMDAwMDQ2NTIgMDAwMDAgbiAKMDAwMDAwNDc2NyAwMDAwMCBuIAowMDAwMDA1MDM0IDAwMDAwIG4gCjAwMDAwMDUxMDIgMDAwMDAgbiAKMDAwMDAwNTQxOSAwMDAwMCBuIAowMDAwMDA1NDc4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGU4Y2VmNDQzYTU3ZDNhN2ZjODk4OGI1ZTYxYmVhOTE1PjxlOGNlZjQ0M2E1N2QzYTdmYzg5ODhiNWU2MWJlYTkxNT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOCAwIFIKL1Jvb3QgNyAwIFIKL1NpemUgMTEKPj4Kc3RhcnR4cmVmCjgwNjkKJSVFT0YK';
+function svCv(){
+  const b = atob(SV_CV_B64), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i);
+  const f = new File([u], SV_CV_NAME, {type:'application/pdf'});
+  if(navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:SV_CV_NAME}).catch(()=>{}); else triggerFileDownload(f, SV_CV_NAME);
+}
+const SV_A_ENVOYER = ['À ENVOYER','À FAIRE','À RENVOYER'];
+let svMax = 15, svCtx = null, svGrp = [];
+const svUrl = c => { const m = /https?:\/\/[^\s)"]+/.exec(c.n||''); return m ? m[0].replace(/[?&]utm_source=chatgpt\.com/,'') : ''; };
+const svLive = id => (Array.isArray(suivi) ? suivi : ensureSuivi()).find(x=>x.id===id);
+const svText = k => k===0 ? SV_FIRST : SV_MAILS[k-1];
+const svNextTxt = c => { const r = svRelances(c).find(x=>!x.done && !x.skipped); return r ? ' · prochaine relance le '+frD(r.due).slice(0,5) : ''; };
+function svStage(c){                                  // 0 = envoi initial / site, 1-3 = relance, null = rien à envoyer
+  if(SV_A_ENVOYER.includes(c.s) || c.s==='À FAIRE SUR SITE') return 0;
+  if(!SV_ACTIF.includes(c.s) || !c.d) return null;
+  const n = svNext(c); if(n) return n.k;
+  const nx = svRelances(c).find(r=>!r.done && !r.skipped); return nx ? nx.k : null;
+}
+function svMarkSent(c,k){ if(k===0 && c.ad) itemStates[c.ad] = { ...getState(c.ad), status:'envoyee' };                             // la date de relance « s'incrémente » à chaque envoi
+  const t = todayISO();
+  if(k===0){
+    const old = String(c.n||'').replace(/^Envoi du \d{2}\/\d{2}\/\d{4}[^—]*(— )?/,'').slice(0,400);
+    Object.assign(c, { s:'ENVOYÉ — OK', d:t, d1:addDays(t,10), d2:addDays(t,25), d3:addDays(t,40), r1:'', r2:'', r3:'', n:'Envoi du '+frD(t)+' sans problème'+(old?' — '+old:'') });
+  } else {
+    c['r'+k] = t; for(let j=1;j<k;j++) if(!c['r'+j]) c['r'+j] = 'x';
+    for(let j=k+1;j<=3;j++) c['d'+j] = addDays(t, 15*(j-k));     // R(k+1) = envoi + 15 j, R(k+2) = envoi + 30 j
+  }
+}
+const svEnc = s => encodeURIComponent(s).replace(/%40/g,'@').replace(/%2C/g,',');
+const svMailto = (to,bcc,sub,body) => 'mailto:'+svEnc(to||'')+'?'+[bcc ? 'bcc='+svEnc(bcc.replace(/\s+/g,'')) : '', 'subject='+svEnc(sub), 'body='+svEnc(body.replace(/\r?\n/g,'\r\n'))].filter(Boolean).join('&');
+function svOpenMail(o){
+  svCtx = o;
+  $id('svMailTitle').textContent = o.title; $id('svm-to').value = o.to||''; $id('svm-bcc').value = o.bcc||''; $id('svm-sub').value = o.subject; $id('svm-body').value = o.body;
+  $id('svm-bccw').style.display = o.bcc ? '' : 'none'; $id('svm-note').textContent = o.note||''; $id('svm-site').style.display = o.url ? '' : 'none';
+  $id('svMail').classList.add('open');
+}
+function svMailRow(c,k){
+  if(k===null || k===undefined){ alert('Rien à envoyer pour ce statut.'); return; }
+  const m = svText(k), site = !c.e || c.s==='À FAIRE SUR SITE';
+  svOpenMail({ kind:'row', id:c.id, k, to:site?'':c.e, subject:m.subject, body:m.body, url:site ? svSiteUrl(c) : svUrl(c),
+    title: k===0 ? (site?'🌐 Candidature via le site — ':'✉️ Premier envoi — ')+c.o : '🔔 Relance '+k+' — '+c.o,
+    note: site ? 'Candidature via le site : collez ce texte dans le formulaire, joignez le CV, puis « Marquer envoyé ».' : 'Joignez le CV (bouton 📎 CV) avant l’envoi. « Marquer envoyé » avance la prochaine date de relance.' });
+}
+function svMailGroup(i){
+  const g = svGrp[i]; if(!g) return; const m = svText(g.k);
+  svOpenMail({ kind:'group', ids:g.items.map(x=>x.id), k:g.k, to:SV_ME.mail, bcc:g.items.map(x=>x.e).join(', '), subject:m.subject, body:m.body,
+    title:'👥 '+(g.k===0?'Envoi initial':'Relance '+g.k)+' — '+g.items.length+' destinataires en Cci',
+    note:'Destinataires en copie cachée : ils ne voient pas les autres adresses. Si votre messagerie tronque le lien, utilisez « Copier » puis collez dans le webmail.' });
+}
+/* Mail personnalisé d'après l'annonce */
+const svPoste = p => String(p||'').replace(/\s*\((?:H\/F|F\/H)\)/gi,'').replace(/[·•]\s*(?:ne|e)\b/g,'(e)').replace(/\s+/g,' ').trim();
+const svEnt = it => ANON_RX.test(nrm(it.entreprise)) ? '' : String(it.entreprise||'').trim();
+function svMissions(m){
+  return String(m||'').replace(/\s+/g,' ').replace(/\([^)]*\)/g,x=>x.replace(/,/g,'§')).split(/[;.]\s|,\s(?=[a-zéèêàâîôûç])| – | — /)
+    .map(s=>s.replace(/§/g,',').replace(/^(?:et|ou)\s+/i,'').replace(/[.\s]+$/,'').trim()).filter(s=>s.length>=12 && s.length<=110 && !/https?:|h\/f/i.test(s)).slice(0,3)
+    .map(s=>/^[A-ZÉÈ][a-zéèêàâîôûç]/.test(s) ? s[0].toLowerCase()+s.slice(1) : s);
+}
+function svPersonal(it){
+  const P = SV_FIRST.body.split(/\n\s*\n/), poste = svPoste(it.poste), ent = svEnt(it), mis = svMissions(it.missions), ville = String(it.lieu||'').replace(/\s*\(\d+\)/,'').replace(/\s+—.*$/,'').trim();
+  const intro = 'Je suis actuellement en Terminale STI2D et je me permets de vous adresser ma candidature pour le poste « '+poste+' »'+(ent?' au sein de '+ent:'')+(ville?' ('+ville+')':'')+', en alternance dans le cadre d’un BTS SIO option SISR à la rentrée 2027.'+(it.cfa?' J’ai repéré votre annonce via '+it.cfa+'.':'');
+  const fit = (mis.length ? 'Les missions décrites dans votre annonce m’intéressent particulièrement :\n- '+mis.join('\n- ')+'\n\n' : '')+(isBacOk(it) ? 'Votre offre est accessible dès le niveau Bac, ce qui correspond à mon profil actuel, et elle rejoint mon objectif de développer mes compétences en systèmes, réseaux et cybersécurité.' : 'Elle rejoint mon objectif de développer mes compétences en systèmes, réseaux et cybersécurité.');
+  return { subject:('Candidature alternance BTS SIO SISR – '+poste+' – Rentrée 2027').slice(0,150), body:[P[0],intro,fit,...P.slice(3)].join('\n\n') };
+}
+function svMailAd(id){
+  const it = allListings().find(x=>x.id===id); if(!it) return; const m = svPersonal(it);
+  svOpenMail({ kind:'ad', it, to:it.email||'', subject:m.subject, body:m.body, url:(it.lien && it.lien!=='#') ? it.lien : '', title:'✉️ Candidature — '+(svEnt(it)||it.cfa||svPoste(it.poste)),
+    note: it.email ? 'Mail personnalisé d’après l’annonce (poste, employeur, missions, niveau). Relisez, joignez le CV (📎), puis « Marquer envoyé ».' : 'Pas d’e-mail dans l’annonce : postulez via « 🌐 Site » en collant ce texte, ou saisissez l’adresse dans le champ À.' });
+}
+function svSentFromAd(it){
+  ensureSuivi(); const key = empKey(it.entreprise);
+  let c = suivi.find(x=>x.ad===it.id) || suivi.find(x=>empKey(x.o)===key) || suivi.find(x=>{ const k = empKey(x.o); return k.length>=5 && key.length>=5 && (k.includes(key) || key.includes(k)); });
+  if(!c){ c = { id:'s'+Date.now(), n0:Math.max(0,...suivi.map(x=>x.n0||0))+1, o:svEnt(it)||it.cfa||it.entreprise, e:it.email||'', s:'À ENVOYER', d:'', n:'Annonce « '+svPoste(it.poste)+' »', ad:it.id, d1:'', d2:'', d3:'', r1:'', r2:'', r3:'' }; suivi.push(c); suivi.sort((a,b)=>a.o.localeCompare(b.o,'fr',{sensitivity:'base'})); }
+  else if(!c.e && it.email) c.e = it.email;
+  svMarkSent(c,0); itemStates[it.id] = { ...getState(it.id), status:'envoyee' }; renderAll(); return c.o;
+}
+function svMailAct(act){
+  const v = id => $id(id).value, o = svCtx; if(!o) return;
+  if(act==='m-close'){ $id('svMail').classList.remove('open'); return; }
+  if(act==='m-site'){ try{ navigator.clipboard.writeText(v('svm-body')); svToast('📋 Texte copié — collez-le sur le site'); }catch(_){} window.open(o.url,'_blank','noopener'); return; }
+  if(act==='m-cv'){ svCv(); return; }
+  if(act==='m-copy'){ const txt = (v('svm-to')?'À : '+v('svm-to')+'\n':'')+(v('svm-bcc')?'Cci : '+v('svm-bcc')+'\n':'')+'Objet : '+v('svm-sub')+'\n\n'+v('svm-body'); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>svToast('📋 Message copié')).catch(()=>prompt('Copiez le message :',txt)); return; }
+  if(act==='m-open'){ if(!v('svm-to') && !v('svm-bcc')){ alert('Renseignez le destinataire (champ À).'); return; } location.href = svMailto(v('svm-to'),v('svm-bcc'),v('svm-sub'),v('svm-body')); return; }
+  if(act==='m-sent'){
+    ensureSuivi(); let msg = '';
+    if(o.kind==='row'){ const c = svLive(o.id); svMarkSent(c,o.k); msg = c.o+svNextTxt(c); }
+    else if(o.kind==='group'){ if(!confirm('Marquer les '+o.ids.length+' destinataires comme envoyés ?')) return; o.ids.forEach(id=>svMarkSent(svLive(id),o.k)); msg = o.ids.length+' destinataires, relances décalées'; }
+    else msg = svSentFromAd(o.it);
+    $id('svMail').classList.remove('open'); svSave(); svToast('✅ Envoi enregistré — '+msg);
+  }
+}
+/* Groupes d'envoi en copie cachée : même étape + même date de relance */
+function svGroups(){
+  const t = todayISO(), map = new Map(), seen = new Set();
+  svList().forEach(c => {
+    if(!/@/.test(c.e||'')) return;
+    let k = null, due = t;
+    if(SV_A_ENVOYER.includes(c.s)) k = 0;
+    else { const n = svNext(c) || svRelances(c).find(r=>!r.done && !r.skipped && r.due<=addDays(t,14)); if(n){ k = n.k; due = n.due; } }
+    if(k===null) return;
+    const key = k+'|'+due; if(!map.has(key)) map.set(key,{k,due,items:[]}); map.get(key).items.push(c);
+  });
+  const out = [];
+  [...map.values()].sort((a,b)=>a.k-b.k || a.due.localeCompare(b.due)).forEach(g => {
+    const items = g.items.filter(c=>{ const m = c.e.trim().toLowerCase(); return !seen.has(g.k+m) && seen.add(g.k+m); }), n = Math.ceil(items.length/svMax);
+    for(let i=0;i<n;i++) out.push({ k:g.k, due:g.due, part:n>1 ? (i+1)+'/'+n : '', items:items.slice(i*svMax,(i+1)*svMax) });
+  });
+  return out;
+}
+function svGroupsHtml(){
+  svGrp = svGroups(); const t = todayISO();
+  return `<div class="sv-panel"><h3>👥 Envois groupés — copie cachée <label class="sv-max">max / mail <input type="number" id="svMax" min="2" max="50" value="${svMax}"></label></h3><div class="sv-gl">`+(svGrp.length ? svGrp.map((g,i)=>`<div class="sv-grp"><div><b>${g.k===0?'Envoi initial / à renvoyer':'Relance '+g.k+' (J+'+SV_J[g.k-1]+')'}</b> · ${g.k===0?'à envoyer':(g.due<=t?'échue le ':'prévue le ')+frD(g.due)}${g.part?' · lot '+g.part:''} <span class="sv-chip">${g.items.length} dest.</span><small>${g.items.slice(0,4).map(x=>escapeHtml(x.o)).join(', ')}${g.items.length>4?'…':''}</small></div><button class="btn secondary" data-sv="g-open" data-g="${i}">✉️ Préparer</button></div>`).join('') : '<div class="sv-line">Aucun groupe à envoyer pour le moment.</div>')+'</div></div>';
+}
+
+/* ---------- Événements (délégation) ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-view],[data-sv],.sv-apply-btn,#svBell,#dedupeBtn,#svPopClose,#svPopLater,#svEdCancel,#svEdSave'); if(!t) return;
+  if(t.dataset.view){ setView(t.dataset.view); return; }
+  if(t.classList.contains('sv-apply-btn')){ svMailAd(t.dataset.id); return; }
+  if(t.id==='svBell'){ svPopup(true); return; }
+  if(t.id==='svPopClose'){ svClose(); return; }
+  if(t.id==='svPopLater'){ safeStorageSet('sio_suivi_snooze', todayISO()); svClose(); return; }
+  if(t.id==='svEdCancel'){ $id('svEd').classList.remove('open'); return; }
+  if(t.id==='svEdSave'){ svSaveEdit(); return; }
+  if(t.id==='dedupeBtn'){ const r = dedupeExisting(); alert(dedupeReport(r)); return; }
+  const act = t.dataset.sv;
+  if(act && act.startsWith('m-')){ svMailAct(act); return; }
+  if(act==='g-open'){ svMailGroup(+t.dataset.g); return; }
+  if(act==='popup'){ svPopup(true); return; } if(act==='add'){ svOpenEdit(null); return; } if(act==='csv'){ svCsv(); return; } if(act==='xlsx'){ svXlsx(); return; } if(act==='cv'){ svCv(); return; } if(act==='ads'){ svAdsBtn(); return; }
+  const row = t.closest('[data-id]'), c = row && svList().find(x=>x.id===row.dataset.id); if(!c) return; ensureSuivi();
+  const k = row.dataset.k ? +row.dataset.k : svStage(c);
+  if(act==='edit') svOpenEdit(c.id);
+  else if(act==='del'){ if(confirm('Supprimer « '+c.o+' » du suivi ?')){ suivi.splice(suivi.findIndex(x=>x.id===c.id),1); svSave(); } }
+  else if(act==='mail') svMailRow(c,k);
+  else if(act==='site') svOpenSite(c);
+  else if(act==='done'){ svMarkSent(svLive(c.id),k); svSave(); }
+  else if(act==='snooze'){ svLive(c.id)['d'+k] = addDays(todayISO(),7); svSave(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id==='svMax'){ svMax = Math.max(2,Math.min(50,+t.value||15)); safeStorageSet('sio_bcc_max',String(svMax)); renderSuivi(); }
+  else if(t.id==='svSt'){ svFilter.st = t.value; renderSuivi(); } else if(t.id==='svDue'){ svFilter.due = t.checked; renderSuivi(); }
+  else if(t.dataset && t.dataset.sv==='st'){ const id = t.closest('[data-id]').dataset.id; ensureSuivi(); const c = suivi.find(x=>x.id===id); c.s = t.value; svSave(); }
+});
+document.addEventListener('input', e => { if(e.target.id==='svQ'){ svFilter.q = e.target.value; const p = e.target.selectionStart; renderSuivi(); const q = $id('svQ'); q.focus(); q.setSelectionRange(p,p); } });
+
+function svToast(m){ const t = document.createElement('div'); t.className = 'sv-toast'; t.textContent = m; document.body.appendChild(t); setTimeout(()=>t.remove(), 9000); }
+async function svBoot(){
+  ensureSuivi(); const mx = await safeStorageGet('sio_bcc_max'); if(mx && +mx.value>=2) svMax = +mx.value;
+  const done = await safeStorageGet('sio_dedupe_v2');           // nettoyage des doublons existants : une fois par appareil
+  if(!(done && done.value)){ const r = dedupeExisting(); await safeStorageSet('sio_dedupe_v2','1'); if(r.length) svToast('🧹 '+r.length+' doublon(s) fusionné(s) — restaurables dans la corbeille'); }
+  const ad = await safeStorageGet('sio_suivi_ads_v1'); let nA = 0;
+  if(!(ad && ad.value)){ nA = svSyncAds(); await safeStorageSet('sio_suivi_ads_v1','1'); }
+  const nT = svTagCfa(); if(nA||nT) scheduleSave(); if(nA) svToast('📥 '+nA+' entreprise(s) du suivi ajoutée(s) aux annonces'); const nU = svUndoAutoAds(); if(nU) svToast('🧹 '+nU+' annonce(s) retirée(s) du suivi : elles y entreront quand Simon aura postulé');
+  const li = await safeStorageGet('sio_suivi_deja_v1'); if(!(li && li.value)){ const nL = svAddDejaEnvoyees(); await safeStorageSet('sio_suivi_deja_v1','1'); if(nL) svToast('✅ '+nL+' candidature(s) déjà envoyée(s) ajoutée(s) au suivi'); }
+  renderAll();
+  const sn = await safeStorageGet('sio_suivi_snooze');
+  if(!(sn && sn.value===todayISO())) svPopup(false);
+}
+window.__radar = { svGroups, svMarkSent, svPersonal, svStage, svMailto, svMailRow, svMailAd, svMailAct, svOpenMail, svMissions, setMax:n=>{ svMax=n; }, todayISO, allListings, get base(){ return BASE_LISTINGS; }, bacAuto, isBacOk, sameJob, findDup, dedupeExisting, svDue, svNext, svRelances, svList, coreTok, empKey, lvlRank, setView, renderSuivi, svPopup, svCsv, get suivi(){ return suivi; } };
+
+
   function init(){
     typeTerminal();
     // 1) Affichage + interactivité IMMÉDIATS avec les données de base — jamais bloqué par le storage.
@@ -3264,7 +3727,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
     // 2-3) Config synchro chargée AVANT syncFromCloud() : sinon syncCfg pouvait être encore
     // vide au moment du premier appel, et la synchro au chargement était silencieusement ignorée.
     Promise.all([loadSyncCfg(), loadState()]).then(()=>{
-      renderAll(); updateScanHead(); updateTrashBadge(); syncFromCloud();
+      renderAll(); updateScanHead(); updateTrashBadge(); syncFromCloud(); svBoot();
     });
     // 4) Clé API Groq, aussi en tâche de fond.
     loadGroqKey();
