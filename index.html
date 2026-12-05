@@ -1605,6 +1605,7 @@
             <select class="status-select">
               ${STATUS.map(s=>`<option value="${s.v}" ${s.v===st.status?'selected':''}>${s.l}</option>`).join('')}
             </select>
+            <button class="btn ghost status-undo" type="button" title="Retour en arrière — revenir au statut précédent" style="font-size:12.5px;padding:6px 9px;${st.h&&st.h.length?'':'display:none;'}">↩️</button>
             <span class="save-flag">✓ enregistré</span>
           </div>
           <div class="track-row">
@@ -1631,11 +1632,20 @@
 
     grid.querySelectorAll('.card').forEach(card=>{
       const id = card.dataset.id;
-      card.querySelector('.status-select').addEventListener('change', e=>{
-        itemStates[id] = { ...getState(id), status:e.target.value };
+      const sel = card.querySelector('.status-select'), undoB = card.querySelector('.status-undo');
+      sel.addEventListener('change', e=>{
+        const cur = getState(id);                                   // historique : 3 derniers statuts, pour le retour en arrière ↩️
+        itemStates[id] = { ...cur, status:e.target.value, h:[cur.status, ...(cur.h||[])].slice(0,3) };
+        undoB.style.display = '';
         card.className = 'card ' + STATUS_MAP[e.target.value].cls;
         scheduleSave();
         renderStats();
+      });
+      undoB.addEventListener('click', ()=>{
+        const cur = getState(id), p = (cur.h||[])[0]; if(!p || !STATUS_MAP[p]) return;
+        const rest = cur.h.slice(1); itemStates[id] = { ...cur, status:p, h:rest }; if(!rest.length) delete itemStates[id].h;
+        sel.value = p; card.className = 'card ' + STATUS_MAP[p].cls; undoB.style.display = rest.length ? '' : 'none';
+        scheduleSave(); renderStats();
       });
       card.querySelector('.notes-input').addEventListener('input', e=>{
         itemStates[id] = { ...getState(id), notes:e.target.value };
@@ -3448,7 +3458,7 @@ function renderSuivi(){
   <label class="chk"><input type="checkbox" id="svDue" ${svFilter.due?'checked':''}> Relances dues</label><button class="btn primary" data-sv="add">+ Candidature</button><button class="btn ghost" data-sv="cv">📎 CV</button><button class="btn ghost" data-sv="ads" title="Ajoute aux annonces les entreprises du suivi qui n’y sont pas">↔ Entreprises → annonces</button><button class="btn secondary" data-sv="xlsx">⬇ Excel</button><button class="btn ghost" data-sv="csv">⬇ CSV</button></div>
   <div class="sv-count">${rows.length} / ${tot} candidature(s)</div>
   <div class="sv-scroll"><table class="sv-table"><thead><tr><th>N°</th><th>Organisme</th><th>E-mail</th><th>Statut</th><th>Envoi</th><th>Relances</th><th>Info</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr data-id="${c.id}"><td>${c.n0||''}</td><td><b>${escapeHtml(c.o)}</b></td><td>${c.e?`<a href="mailto:${escapeHtml(c.e)}">${escapeHtml(c.e)}</a>`:'—'}</td>
-  <td><select data-sv="st" style="--c:${SV_COL[c.s]||'#888'}">${SV_STATUTS.map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${frD(c.d)}</td><td class="sv-rel">${chip(c)||'—'}</td><td class="sv-info">${escapeHtml((c.n||'').slice(0,140))}</td><td class="sv-act">${svStage(c)===0&&(!c.e||c.s==='À FAIRE SUR SITE')?'<button data-sv="site" title="Ouvrir le site (texte copié)">🌐</button>':''}${svStage(c)===0?'<button data-sv="done" title="Marquer comme fait">✅</button>':''}${svStage(c)!==null?'<button data-sv="mail" title="Envoyer / relancer">✉️</button>':''}<button data-sv="edit" title="Modifier">✏️</button><button data-sv="del" title="Supprimer">🗑️</button></td></tr>`).join('')}</tbody></table></div>`;
+  <td><select data-sv="st" style="--c:${SV_COL[c.s]||'#888'}">${SV_STATUTS.map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${frD(c.d)}</td><td class="sv-rel">${chip(c)||'—'}</td><td class="sv-info">${escapeHtml((c.n||'').slice(0,140))}</td><td class="sv-act">${svStage(c)===0&&(!c.e||c.s==='À FAIRE SUR SITE')?'<button data-sv="site" title="Ouvrir le site (texte copié)">🌐</button>':''}${svStage(c)===0?'<button data-sv="done" title="Marquer comme fait">✅</button>':''}${c.h&&c.h.length?'<button data-sv="undo" title="Retour en arrière — '+svUndoLbl(c.h[c.h.length-1])+'">↩️</button>':''}${svStage(c)!==null?'<button data-sv="mail" title="Envoyer / relancer">✉️</button>':''}<button data-sv="edit" title="Modifier">✏️</button><button data-sv="del" title="Supprimer">🗑️</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function setView(v){
   svView = v;
@@ -3480,7 +3490,7 @@ function svOpenEdit(id){
 function svSaveEdit(){
   const o = $id('sv-o').value.trim(); if(!o){ alert('Merci de renseigner l’organisme.'); return; }
   ensureSuivi(); const f = { o, e:$id('sv-e').value.trim(), s:$id('sv-s').value, d:$id('sv-d').value||'', n:$id('sv-n').value.trim() };
-  if(svEditId){ const c = suivi.find(x=>x.id===svEditId); if(c.d!==f.d){ c.d1=c.d2=c.d3=''; c.r1=c.r2=c.r3=''; } Object.assign(c,f); }
+  if(svEditId){ const c = suivi.find(x=>x.id===svEditId); if(c.d!==f.d){ c.d1=c.d2=c.d3=''; c.r1=c.r2=c.r3=''; delete c.h; } else if(c.s!==f.s) svSnap(c,-1); Object.assign(c,f); }
   else suivi.push({ id:'s'+Date.now(), n0:(Math.max(0,...suivi.map(x=>x.n0||0))+1), d1:'',d2:'',d3:'',r1:'',r2:'',r3:'', ...f });
   suivi.sort((a,b)=>a.o.localeCompare(b.o,'fr',{sensitivity:'base'})); $id('svEd').classList.remove('open'); svSave();
 }
@@ -3574,7 +3584,29 @@ function svStage(c){                                  // 0 = envoi initial / sit
   const n = svNext(c); if(n) return n.k;
   const nx = svRelances(c).find(r=>!r.done && !r.skipped); return nx ? nx.k : null;
 }
-function svMarkSent(c,k){ if(k===0 && c.ad) itemStates[c.ad] = { ...getState(c.ad), status:'envoyee' };                             // la date de relance « s'incrémente » à chaque envoi
+/* ---------- Retour en arrière (↩️) : instantané avant chaque « Fait » / changement de statut (4 derniers par ligne) ---------- */
+function svSnap(c,k){
+  const f = k===-1 ? ['s'] : k===0 ? ['s','d','d1','d2','d3','r1','r2','r3','n'] : ['r1','r2','r3','d1','d2','d3'];
+  const o = { k }; f.forEach(x=>{ o[x] = c[x]===undefined ? '' : c[x]; });
+  if(k===0 && c.ad) o.as = (getState(c.ad)||{}).status || 'repérer';
+  (c.h = Array.isArray(c.h) ? c.h : []).push(o); if(c.h.length>4) c.h.shift();
+}
+const svUndoLbl = o => o.k===-1 ? 'changement de statut annulé' : o.k===0 ? 'envoi initial annulé' : 'relance '+o.k+' annulée';
+function svUndo(c){
+  if(!c || !Array.isArray(c.h) || !c.h.length) return null;
+  const o = c.h.pop(); Object.keys(o).forEach(x=>{ if(!['k','as','ai','ap','nw'].includes(x)) c[x] = o[x]; });
+  if(o.as && c.ad) itemStates[c.ad] = { ...getState(c.ad), status:o.as };
+  if(o.ai) itemStates[o.ai] = { ...getState(o.ai), status:o.ap };            // annonce d'où venait l'envoi
+  if(o.nw && Array.isArray(suivi)){ const i = suivi.indexOf(c); if(i!==-1) suivi.splice(i,1); }   // ligne créée par cet envoi : retirée
+  else if(!c.h.length) delete c.h;
+  return o;
+}
+function svUndoMany(ids){
+  let n = 0, last = null; ids.forEach(id=>{ const c = svLive(id), o = c && svUndo(c); if(o){ n++; last = { c, o }; } });
+  if(!n) return; svSave(); renderAll(); svToast('↩️ '+(n>1 ? n+' lignes remises comme avant' : last.c.o+' : '+svUndoLbl(last.o)));
+}
+const svUndoRow = id => svUndoMany([id]);
+function svMarkSent(c,k){ svSnap(c,k); if(k===0 && c.ad) itemStates[c.ad] = { ...getState(c.ad), status:'envoyee' };                             // la date de relance « s'incrémente » à chaque envoi
   const t = todayISO();
   if(k===0){
     const old = String(c.n||'').replace(/^Envoi du \d{2}\/\d{2}\/\d{4}[^—]*(— )?/,'').slice(0,400);
@@ -3627,9 +3659,11 @@ function svMailAd(id){
 function svSentFromAd(it){
   ensureSuivi(); const key = empKey(it.entreprise);
   let c = suivi.find(x=>x.ad===it.id) || suivi.find(x=>empKey(x.o)===key) || suivi.find(x=>{ const k = empKey(x.o); return k.length>=5 && key.length>=5 && (k.includes(key) || key.includes(k)); });
+  const isNew = !c;
   if(!c){ c = { id:'s'+Date.now(), n0:Math.max(0,...suivi.map(x=>x.n0||0))+1, o:svEnt(it)||it.cfa||it.entreprise, e:it.email||'', s:'À ENVOYER', d:'', n:'Annonce « '+svPoste(it.poste)+' »', ad:it.id, d1:'', d2:'', d3:'', r1:'', r2:'', r3:'' }; suivi.push(c); suivi.sort((a,b)=>a.o.localeCompare(b.o,'fr',{sensitivity:'base'})); }
   else if(!c.e && it.email) c.e = it.email;
-  svMarkSent(c,0); itemStates[it.id] = { ...getState(it.id), status:'envoyee' }; renderAll(); return c.o;
+  const ap = getState(it.id).status; svMarkSent(c,0); const sn = c.h && c.h[c.h.length-1]; if(sn){ sn.ai = it.id; sn.ap = ap; if(isNew) sn.nw = 1; }
+  itemStates[it.id] = { ...getState(it.id), status:'envoyee' }; renderAll(); svSentFromAd.id = c.id; return c.o;
 }
 function svMailAct(act){
   const v = id => $id(id).value, o = svCtx; if(!o) return;
@@ -3639,11 +3673,11 @@ function svMailAct(act){
   if(act==='m-copy'){ const txt = (v('svm-to')?'À : '+v('svm-to')+'\n':'')+(v('svm-bcc')?'Cci : '+v('svm-bcc')+'\n':'')+'Objet : '+v('svm-sub')+'\n\n'+v('svm-body'); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>svToast('📋 Message copié')).catch(()=>prompt('Copiez le message :',txt)); return; }
   if(act==='m-open'){ if(!v('svm-to') && !v('svm-bcc')){ alert('Renseignez le destinataire (champ À).'); return; } location.href = svMailto(v('svm-to'),v('svm-bcc'),v('svm-sub'),v('svm-body')); return; }
   if(act==='m-sent'){
-    ensureSuivi(); let msg = '';
-    if(o.kind==='row'){ const c = svLive(o.id); svMarkSent(c,o.k); msg = c.o+svNextTxt(c); }
-    else if(o.kind==='group'){ if(!confirm('Marquer les '+o.ids.length+' destinataires comme envoyés ?')) return; o.ids.forEach(id=>svMarkSent(svLive(id),o.k)); msg = o.ids.length+' destinataires, relances décalées'; }
-    else msg = svSentFromAd(o.it);
-    $id('svMail').classList.remove('open'); svSave(); svToast('✅ Envoi enregistré — '+msg);
+    ensureSuivi(); let msg = '', ids = [];
+    if(o.kind==='row'){ const c = svLive(o.id); svMarkSent(c,o.k); msg = c.o+svNextTxt(c); ids = [o.id]; }
+    else if(o.kind==='group'){ if(!confirm('Marquer les '+o.ids.length+' destinataires comme envoyés ?')) return; o.ids.forEach(id=>svMarkSent(svLive(id),o.k)); msg = o.ids.length+' destinataires, relances décalées'; ids = o.ids; }
+    else { msg = svSentFromAd(o.it); ids = [svSentFromAd.id]; }
+    $id('svMail').classList.remove('open'); svSave(); svToast('✅ Envoi enregistré — '+msg, ()=>svUndoMany(ids));
   }
 }
 /* Groupes d'envoi en copie cachée : même étape + même date de relance */
@@ -3690,18 +3724,21 @@ document.addEventListener('click', e => {
   else if(act==='del'){ if(confirm('Supprimer « '+c.o+' » du suivi ?')){ suivi.splice(suivi.findIndex(x=>x.id===c.id),1); svSave(); } }
   else if(act==='mail') svMailRow(c,k);
   else if(act==='site') svOpenSite(c);
-  else if(act==='done'){ svMarkSent(svLive(c.id),k); svSave(); }
+  else if(act==='undo') svUndoRow(c.id);
+  else if(act==='done'){ svMarkSent(svLive(c.id),k); svSave(); svToast('✅ '+c.o+' : '+(k===0?'envoi':'relance '+k)+' marqué fait', ()=>svUndoRow(c.id)); }
   else if(act==='snooze'){ svLive(c.id)['d'+k] = addDays(todayISO(),7); svSave(); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if(t.id==='svMax'){ svMax = Math.max(2,Math.min(50,+t.value||15)); safeStorageSet('sio_bcc_max',String(svMax)); renderSuivi(); }
   else if(t.id==='svSt'){ svFilter.st = t.value; renderSuivi(); } else if(t.id==='svDue'){ svFilter.due = t.checked; renderSuivi(); }
-  else if(t.dataset && t.dataset.sv==='st'){ const id = t.closest('[data-id]').dataset.id; ensureSuivi(); const c = suivi.find(x=>x.id===id); c.s = t.value; svSave(); }
+  else if(t.dataset && t.dataset.sv==='st'){ const id = t.closest('[data-id]').dataset.id; ensureSuivi(); const c = suivi.find(x=>x.id===id); if(c.s!==t.value){ svSnap(c,-1); c.s = t.value; } svSave(); }
 });
 document.addEventListener('input', e => { if(e.target.id==='svQ'){ svFilter.q = e.target.value; const p = e.target.selectionStart; renderSuivi(); const q = $id('svQ'); q.focus(); q.setSelectionRange(p,p); } });
 
-function svToast(m){ const t = document.createElement('div'); t.className = 'sv-toast'; t.textContent = m; document.body.appendChild(t); setTimeout(()=>t.remove(), 9000); }
+function svToast(m,undo){ const t = document.createElement('div'); t.className = 'sv-toast'; t.textContent = m;
+  if(undo){ const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = '↩️ Annuler'; b.style.cssText = 'margin-left:10px;padding:4px 10px;font-size:12.5px;'; b.onclick = () => { t.remove(); undo(); }; t.appendChild(b); }
+  document.body.appendChild(t); setTimeout(()=>t.remove(), undo ? 12000 : 9000); }
 async function svBoot(){
   ensureSuivi(); const mx = await safeStorageGet('sio_bcc_max'); if(mx && +mx.value>=2) svMax = +mx.value;
   const done = await safeStorageGet('sio_dedupe_v2');           // nettoyage des doublons existants : une fois par appareil
