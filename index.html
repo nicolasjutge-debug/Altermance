@@ -414,6 +414,8 @@
 .sv-fld{display:block;margin-bottom:10px;font-size:12px}.sv-fld input,.sv-fld select,.sv-fld textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font:14px var(--sans);margin-top:3px}
 .sv-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--cyan);color:var(--text);padding:10px 14px;border-radius:10px;font-size:13px;z-index:300;max-width:90vw}
 .sv-from{font-size:13px;padding:8px 10px;border:1px dashed var(--border);border-radius:8px;margin-bottom:10px;word-break:break-all}
+.sv-ios [data-sv="m-eml"]{display:none}
+.sv-prev{border:1px solid #888;border-radius:8px;padding:10px 12px;max-height:220px;overflow:auto;background:#fff;color:#111;font-size:14px}
 .sv-note{font-size:12px;opacity:.75;margin-top:6px}.sv-gl{max-height:340px;overflow-y:auto}
 .sv-grp{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border);flex-wrap:wrap}.sv-grp small{display:block;opacity:.65;font-size:11.5px}
 .sv-max{font-size:12px;font-weight:400;display:flex;gap:6px;align-items:center}.sv-max input{width:62px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px}
@@ -660,7 +662,7 @@
 
 <div class="sv-ov" id="svPop"><div class="sv-box"><h2>🔔 Relances à faire (<span id="svPopN">0</span>)</h2><div class="sv-body" id="svPopList"></div><div class="sv-foot"><button class="btn ghost" id="svPopLater" type="button">Plus tard aujourd’hui</button><button class="btn primary" id="svPopClose" type="button">Fermer</button></div></div></div>
 <div class="sv-ov" id="svEd"><div class="sv-box"><h2 id="svEdTitle">Candidature</h2><div class="sv-body"><label class="sv-fld">Organisme<input id="sv-o"></label><label class="sv-fld">Adresse e-mail<input id="sv-e" type="email"></label><label class="sv-fld">Statut<select id="sv-s"></select></label><label class="sv-fld">Date d’envoi<input id="sv-d" type="date"></label><label class="sv-fld">Action / info<textarea id="sv-n" rows="3"></textarea></label></div><div class="sv-foot"><button class="btn ghost" id="svEdCancel" type="button">Annuler</button><button class="btn primary" id="svEdSave" type="button">Enregistrer</button></div></div></div>
-<div class="sv-ov" id="svMail"><div class="sv-box"><h2 id="svMailTitle">Message</h2><div class="sv-body"><div class="sv-from">De : <b>Simon JUTGÉ</b> &lt;simon.jutge@free.fr&gt;</div><label class="sv-fld">À<input id="svm-to"></label><label class="sv-fld" id="svm-bccw">Cci (copie cachée)<textarea id="svm-bcc" rows="3"></textarea></label><label class="sv-fld">Objet<input id="svm-sub"></label><label class="sv-fld">Message<textarea id="svm-body" rows="14"></textarea></label><div class="sv-note" id="svm-note"></div></div><div class="sv-foot"><button class="btn ghost" data-sv="m-close" type="button">Fermer</button><button class="btn ghost" data-sv="m-copy" type="button">📋 Copier</button><button class="btn ghost" data-sv="m-cv" type="button">📎 CV</button><button class="btn ghost" id="svm-site" data-sv="m-site" type="button">🌐 Site</button><button class="btn secondary" id="svm-open" data-sv="m-open" type="button">✉️ Ouvrir ma messagerie</button><button class="btn primary" id="svm-sent" data-sv="m-sent" type="button">✅ Marquer envoyé</button></div></div></div>
+<div class="sv-ov" id="svMail"><div class="sv-box"><h2 id="svMailTitle">Message</h2><div class="sv-body"><div class="sv-from">De : <b>Simon JUTGÉ</b> &lt;simon.jutge@free.fr&gt;</div><label class="sv-fld">À<input id="svm-to"></label><label class="sv-fld" id="svm-bccw">Cci (copie cachée)<textarea id="svm-bcc" rows="3"></textarea></label><label class="sv-fld">Objet<input id="svm-sub"></label><label class="sv-fld">Message<textarea id="svm-body" rows="14"></textarea></label><div class="sv-note">Aperçu (lien cliquable). « Ouvrir ma messagerie » ouvre le mail tout prêt ; « Mail + lien bleu » copie le message et ouvre Mail sans texte : collez-le pour garder le lien bleu.</div><div id="svm-prev" class="sv-prev"></div><div class="sv-note" id="svm-note"></div></div><div class="sv-foot"><button class="btn ghost" data-sv="m-close" type="button">Fermer</button><button class="btn ghost" data-sv="m-copy" type="button">📋 Copier</button><button class="btn ghost" data-sv="m-eml" type="button">⬇ Brouillon .eml</button><button class="btn ghost" data-sv="m-cv" type="button">📎 CV</button><button class="btn ghost" id="svm-site" data-sv="m-site" type="button">🌐 Site</button><button class="btn secondary" id="svm-open" data-sv="m-open" type="button">✉️ Ouvrir ma messagerie</button><button class="btn ghost" data-sv="m-open2" type="button">✉️ Mail + lien bleu</button><button class="btn primary" id="svm-sent" data-sv="m-sent" type="button">✅ Marquer envoyé</button></div></div></div>
 <button id="backToTopBtn" class="back-to-top" type="button" title="Retour en haut" aria-label="Retour en haut">⬆️</button>
 
 <script>(function(){
@@ -2771,7 +2773,7 @@ Réponds uniquement en JSON, tableau d'objets avec EXACTEMENT les clés : id (re
   // (PC/desktop). Factorisé ici pour que CSV, Excel, contacts et sauvegarde partagent le même
   // comportement fiable.
   async function triggerFileDownload(blob, filename){
-    if(navigator.share && navigator.canShare){
+    if((/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent))) && navigator.share && navigator.canShare){
       try{
         const file = new File([blob], filename, {type: blob.type});
         if(navigator.canShare({files:[file]})){
@@ -3455,7 +3457,7 @@ function renderSuivi(){
   ${grpHtml}
   <div class="sv-panel"><h3>À venir (30 jours)</h3>${up.length?up.map(u=>`<div class="sv-line">${frD(u.date)} · <b>${escapeHtml(u.c.o)}</b> — ${u.txt}</div>`).join(''):'<div class="sv-line">Aucune échéance dans les 30 prochains jours.</div>'}</div>
   <div class="sv-tools"><input id="svQ" type="search" placeholder="Rechercher (organisme, e-mail, info)…" value="${escapeHtml(svFilter.q)}"><select id="svSt"><option value="all">Tous les statuts</option>${SV_STATUTS.map(s=>`<option ${svFilter.st===s?'selected':''}>${s}</option>`).join('')}</select>
-  <label class="chk"><input type="checkbox" id="svDue" ${svFilter.due?'checked':''}> Relances dues</label><button class="btn primary" data-sv="add">+ Candidature</button><button class="btn ghost" data-sv="cv">📎 CV</button><button class="btn ghost" data-sv="ads" title="Ajoute aux annonces les entreprises du suivi qui n’y sont pas">↔ Entreprises → annonces</button><button class="btn secondary" data-sv="xlsx">⬇ Excel</button><button class="btn ghost" data-sv="csv">⬇ CSV</button></div>
+  <label class="chk"><input type="checkbox" id="svDue" ${svFilter.due?'checked':''}> Relances dues</label><button class="btn primary" data-sv="add">+ Candidature</button><button class="btn ghost" data-sv="cv">📎 CV</button><button class="btn ghost" data-sv="upd" title="Vide le cache de l’appli installée puis recharge (vos données sont conservées)">🔄 v5</button><button class="btn ghost" data-sv="ads" title="Ajoute aux annonces les entreprises du suivi qui n’y sont pas">↔ Entreprises → annonces</button><button class="btn secondary" data-sv="xlsx">⬇ Excel</button><button class="btn ghost" data-sv="csv">⬇ CSV</button></div>
   <div class="sv-count">${rows.length} / ${tot} candidature(s)</div>
   <div class="sv-scroll"><table class="sv-table"><thead><tr><th>N°</th><th>Organisme</th><th>E-mail</th><th>Statut</th><th>Envoi</th><th>Relances</th><th>Info</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr data-id="${c.id}"><td>${c.n0||''}</td><td><b>${escapeHtml(c.o)}</b></td><td>${c.e?`<a href="mailto:${escapeHtml(c.e)}">${escapeHtml(c.e)}</a>`:'—'}</td>
   <td><select data-sv="st" style="--c:${SV_COL[c.s]||'#888'}">${SV_STATUTS.map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${frD(c.d)}</td><td class="sv-rel">${chip(c)||'—'}</td><td class="sv-info">${escapeHtml((c.n||'').slice(0,140))}</td><td class="sv-act">${svStage(c)===0&&(!c.e||c.s==='À FAIRE SUR SITE')?'<button data-sv="site" title="Ouvrir le site (texte copié)">🌐</button>':''}${svStage(c)===0?'<button data-sv="done" title="Marquer comme fait">✅</button>':''}${c.h&&c.h.length?'<button data-sv="undo" title="Retour en arrière — '+svUndoLbl(c.h[c.h.length-1])+'">↩️</button>':''}${svStage(c)!==null?'<button data-sv="mail" title="Envoyer / relancer">✉️</button>':''}<button data-sv="edit" title="Modifier">✏️</button><button data-sv="del" title="Supprimer">🗑️</button></td></tr>`).join('')}</tbody></table></div>`;
@@ -3517,7 +3519,10 @@ function svXlsx(){
 
 /* ---------- Envoi : 1er envoi / site / relances / groupes Cci / mails personnalisés ---------- */
 const SV_ME = { nom:'Simon JUTGÉ', mail:'simon.jutge@free.fr' };
-const SV_FIRST = {"subject": "Candidature spontanée – Alternance BTS SIO SISR – Rentrée 2027", "body": "Madame, Monsieur,\n\nJe suis actuellement en Terminale STI2D et je souhaite poursuivre mes études dans le domaine de l’informatique.\n\nÀ la rentrée 2027, je souhaite intégrer un BTS SIO, option SISR, en alternance, avec l’objectif de développer progressivement mes compétences dans les domaines des systèmes, des réseaux et de la cybersécurité.\n\nJe recherche une entreprise qui pourrait m’accompagner dans cette première étape de mon parcours et me permettre de découvrir concrètement le monde professionnel tout en acquérant une première expérience dans l’informatique.\n\nJe suis encore au début de mon parcours, mais j’aime apprendre et comprendre comment fonctionnent les technologies que j’utilise. En parallèle de mes études, je développe notamment CyberQuest, un projet personnel de sensibilisation à la cybersécurité sous forme de jeu, que je construis et fais évoluer avec l’aide d’outils d’intelligence artificielle.\n\nCe projet me permet d’apprendre par moi-même, d’expérimenter de nouvelles technologies et de confirmer mon envie de construire progressivement mon avenir dans les métiers de l’informatique.\n\nJe ne recherche pas simplement une entreprise pour valider un diplôme : je souhaite avant tout apprendre auprès de professionnels, m’investir dans les missions qui me seront confiées et devenir progressivement utile à l’équipe qui m’accueillera.\n\nVous trouverez mon CV en pièce jointe. Vous pouvez également découvrir mon parcours et mes projets sur mon portfolio :\nsimon.jutge.free.fr\n\nJe serais heureux de pouvoir échanger avec vous afin de vous présenter plus en détail mon parcours et ma motivation.\n\nJe vous remercie pour l’attention portée à ma candidature.\n\nCordialement,\n\nSimon JUTGÉ\nTerminale STI2D\nRecherche d’alternance – BTS SIO SISR – Rentrée 2027\nPortfolio : http://simon.jutge.free.fr\nTél. : 07.66.32.08.68"};
+const SV_PORTFOLIO = 'http://simon.jutge.free.fr';   // lien portfolio : toujours ce format exact (http://, sans « / » final)
+const svLinks = s => String(s||'').replace(/(^|[^@\w./-])(?:https?:\/\/)?(?:www\.)?simon\.jutge\.free\.fr(?:\/(?=[\s.,;:!?)»"']|$))?/gi, '$1'+SV_PORTFOLIO);
+const SV_FIRST = {"subject": "Candidature spontanée – Alternance BTS SIO SISR – Rentrée 2027", "body": "Madame, Monsieur,\n\nJe suis actuellement en Terminale STI2D et je souhaite poursuivre mes études dans le domaine de l’informatique.\n\nÀ la rentrée 2027, je souhaite intégrer un BTS SIO, option SISR, en alternance, avec l’objectif de développer progressivement mes compétences dans les domaines des systèmes, des réseaux et de la cybersécurité.\n\nJe recherche une entreprise qui pourrait m’accompagner dans cette première étape de mon parcours et me permettre de découvrir concrètement le monde professionnel tout en acquérant une première expérience dans l’informatique.\n\nJe suis encore au début de mon parcours, mais j’aime apprendre et comprendre comment fonctionnent les technologies que j’utilise. En parallèle de mes études, je développe notamment CyberQuest, un projet personnel de sensibilisation à la cybersécurité sous forme de jeu, que je construis et fais évoluer avec l’aide d’outils d’intelligence artificielle.\n\nCe projet me permet d’apprendre par moi-même, d’expérimenter de nouvelles technologies et de confirmer mon envie de construire progressivement mon avenir dans les métiers de l’informatique.\n\nJe ne recherche pas simplement une entreprise pour valider un diplôme : je souhaite avant tout apprendre auprès de professionnels, m’investir dans les missions qui me seront confiées et devenir progressivement utile à l’équipe qui m’accueillera.\n\nVous trouverez mon CV en pièce jointe. Vous pouvez également découvrir mon parcours et mes projets sur mon portfolio :\nhttp://simon.jutge.free.fr\n\nJe serais heureux de pouvoir échanger avec vous afin de vous présenter plus en détail mon parcours et ma motivation.\n\nJe vous remercie pour l’attention portée à ma candidature.\n\nCordialement,\n\nSimon JUTGÉ\nTerminale STI2D\nRecherche d’alternance – BTS SIO SISR – Rentrée 2027\nPortfolio : http://simon.jutge.free.fr\nTél. : 07.66.32.08.68"};
+SV_FIRST.body = svLinks(SV_FIRST.body); SV_MAILS.forEach(m => { m.body = svLinks(m.body); });
 /* Écoles où Simon est déjà admis (ENI, Ynov, AFTEC, ESGI) dissociées · partenaires étiquetés CFA · entreprises du suivi → annonces · ouverture du site · CV */
 const ECOLES_OK_RX = /\b(eni|ynov|aftec|esgi)\b/, CFA_RX = /\b(aftec|eni|ynov|esgi|mydigitalschool|my digital school|esup|cma formation|pole bts)\b/;
 const isEcoleOk = it => ECOLES_OK_RX.test(nrm((it.cfa||'')+' '+(it.entreprise||'')));
@@ -3570,7 +3575,28 @@ const SV_CV_NAME = 'CV_Simon_JUTGE_Alternance_2027.pdf', SV_CV_B64 = 'JVBERi0xLj
 function svCv(){
   const b = atob(SV_CV_B64), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i);
   const f = new File([u], SV_CV_NAME, {type:'application/pdf'});
-  if(navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:SV_CV_NAME}).catch(()=>{}); else triggerFileDownload(f, SV_CV_NAME);
+  triggerFileDownload(f, SV_CV_NAME);
+}
+/* Lien portfolio cliquable (bleu) : aperçu, copie riche (HTML) et brouillon .eml (HTML + CV joint) */
+const svEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const svAuto = s => svEsc(s).replace(/https?:\/\/[^\s<>"']+/g, m => { const t = (m.match(/[.,;:!?)»]+$/)||[''])[0], u = m.slice(0, m.length-t.length); return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#0563C1;text-decoration:underline">'+u+'</a>'+t; });
+const svHtml = t => '<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4">'+String(t).split(/\n{2,}/).map(p => '<p style="margin:0 0 10px">'+svAuto(p).replace(/\n/g,'<br>')+'</p>').join('')+'</div>';
+function svPrev(){ const p = $id('svm-prev'); if(p) p.innerHTML = svHtml(svLinks($id('svm-body').value)); }
+async function svCopyRich(plain, html){
+  try{ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}), 'text/plain':new Blob([plain],{type:'text/plain'})})]); return true; }
+  catch(_){ try{ await navigator.clipboard.writeText(plain); return 'plain'; }catch(__){ return false; } }
+}
+const svB64 = s => btoa(unescape(encodeURIComponent(s))).replace(/.{1,76}/g,'$&\r\n');
+const svWord = s => [...String(s)].reduce((a,ch,i) => { if(i%15===0) a.push(''); a[a.length-1] += ch; return a; }, []).map(x => '=?UTF-8?B?'+btoa(unescape(encodeURIComponent(x)))+'?=').join('\r\n ');
+function svEml(o){
+  const bd = svLinks(o.body||''), k = Date.now().toString(36), A = '=_a'+k, B = '=_b'+k;
+  return [ 'From: '+svWord(SV_ME.nom)+' <'+SV_ME.mail+'>', 'To: '+(o.to||''), o.bcc ? 'Bcc: '+o.bcc.replace(/\s+/g,'') : null, 'Subject: '+svWord(o.subject||''), 'X-Unsent: 1', 'MIME-Version: 1.0', 'Content-Type: multipart/mixed; boundary="'+A+'"', '',
+    '--'+A, 'Content-Type: multipart/alternative; boundary="'+B+'"', '',
+    '--'+B, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', svB64(bd),
+    '--'+B, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', svB64('<html><body>'+svHtml(bd)+'</body></html>'),
+    '--'+B+'--', '',
+    '--'+A, 'Content-Type: application/pdf; name="'+SV_CV_NAME+'"', 'Content-Transfer-Encoding: base64', 'Content-Disposition: attachment; filename="'+SV_CV_NAME+'"', '', SV_CV_B64.replace(/.{1,76}/g,'$&\r\n'),
+    '--'+A+'--', '' ].filter(x => x !== null).join('\r\n');
 }
 const SV_A_ENVOYER = ['À ENVOYER','À FAIRE','À RENVOYER'];
 let svMax = 15, svCtx = null, svGrp = [];
@@ -3617,10 +3643,10 @@ function svMarkSent(c,k){ svSnap(c,k); if(k===0 && c.ad) itemStates[c.ad] = { ..
   }
 }
 const svEnc = s => encodeURIComponent(s).replace(/%40/g,'@').replace(/%2C/g,',');
-const svMailto = (to,bcc,sub,body) => 'mailto:'+svEnc(to||'')+'?'+[bcc ? 'bcc='+svEnc(bcc.replace(/\s+/g,'')) : '', 'subject='+svEnc(sub), 'body='+svEnc(body.replace(/\r?\n/g,'\r\n'))].filter(Boolean).join('&');
+const svMailto = (to,bcc,sub,body) => 'mailto:'+svEnc(to||'')+'?'+[bcc ? 'bcc='+svEnc(bcc.replace(/\s+/g,'')) : '', 'subject='+svEnc(sub), 'body='+svEnc(svLinks(body).replace(/\r?\n/g,'\r\n'))].filter(Boolean).join('&');
 function svOpenMail(o){
   svCtx = o;
-  $id('svMailTitle').textContent = o.title; $id('svm-to').value = o.to||''; $id('svm-bcc').value = o.bcc||''; $id('svm-sub').value = o.subject; $id('svm-body').value = o.body;
+  $id('svMailTitle').textContent = o.title; $id('svm-to').value = o.to||''; $id('svm-bcc').value = o.bcc||''; $id('svm-sub').value = o.subject; $id('svm-body').value = svLinks(o.body); svPrev();
   $id('svm-bccw').style.display = o.bcc ? '' : 'none'; $id('svm-note').textContent = o.note||''; $id('svm-site').style.display = o.url ? '' : 'none';
   $id('svMail').classList.add('open');
 }
@@ -3668,10 +3694,17 @@ function svSentFromAd(it){
 function svMailAct(act){
   const v = id => $id(id).value, o = svCtx; if(!o) return;
   if(act==='m-close'){ $id('svMail').classList.remove('open'); return; }
-  if(act==='m-site'){ try{ navigator.clipboard.writeText(v('svm-body')); svToast('📋 Texte copié — collez-le sur le site'); }catch(_){} window.open(o.url,'_blank','noopener'); return; }
+  if(act==='m-site'){ const b = svLinks(v('svm-body')); svCopyRich(b, svHtml(b)).then(ok => { if(ok) svToast('📋 Texte copié — collez-le sur le site'); }); window.open(o.url,'_blank','noopener'); return; }
   if(act==='m-cv'){ svCv(); return; }
-  if(act==='m-copy'){ const txt = (v('svm-to')?'À : '+v('svm-to')+'\n':'')+(v('svm-bcc')?'Cci : '+v('svm-bcc')+'\n':'')+'Objet : '+v('svm-sub')+'\n\n'+v('svm-body'); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>svToast('📋 Message copié')).catch(()=>prompt('Copiez le message :',txt)); return; }
+  if(act==='m-eml'){ const to = v('svm-to'), bcc = v('svm-bcc'); if(!to && !bcc){ alert('Renseignez le destinataire (champ À).'); return; }
+    triggerFileDownload(new Blob([svEml({to, bcc, subject:v('svm-sub'), body:v('svm-body')})], {type:'message/rfc822'}), 'Brouillon_candidature_'+fileStamp()+'.eml');
+    svToast('⬇ Brouillon téléchargé : ouvrez-le avec Outlook ou Courrier — lien bleu et CV déjà joints'); return; }
+  if(act==='m-copy'){ const body = svLinks(v('svm-body')), hd = (v('svm-to')?'À : '+v('svm-to')+'\n':'')+(v('svm-bcc')?'Cci : '+v('svm-bcc')+'\n':'')+'Objet : '+v('svm-sub'), txt = hd+'\n\n'+body;
+    svCopyRich(txt, '<p style="margin:0 0 10px;color:#555">'+svEsc(hd).replace(/\n/g,'<br>')+'</p>'+svHtml(body)).then(ok => ok===true ? svToast('📋 Message copié — le lien reste bleu et cliquable une fois collé') : ok ? svToast('📋 Message copié (texte simple)') : prompt('Copiez le message :',txt)); return; }
   if(act==='m-open'){ if(!v('svm-to') && !v('svm-bcc')){ alert('Renseignez le destinataire (champ À).'); return; } location.href = svMailto(v('svm-to'),v('svm-bcc'),v('svm-sub'),v('svm-body')); return; }
+  if(act==='m-open2'){ if(!v('svm-to') && !v('svm-bcc')){ alert('Renseignez le destinataire (champ À).'); return; }
+    const b = svLinks(v('svm-body')), go = txt => { location.href = svMailto(v('svm-to'),v('svm-bcc'),v('svm-sub'),txt); };
+    svCopyRich(b, svHtml(b)).then(ok => { if(ok===true){ svToast('📋 Message copié — collez-le dans le corps du mail (lien bleu)'); go(''); } else go(b); }); return; }
   if(act==='m-sent'){
     ensureSuivi(); let msg = '', ids = [];
     if(o.kind==='row'){ const c = svLive(o.id); svMarkSent(c,o.k); msg = c.o+svNextTxt(c); ids = [o.id]; }
@@ -3717,7 +3750,8 @@ document.addEventListener('click', e => {
   const act = t.dataset.sv;
   if(act && act.startsWith('m-')){ svMailAct(act); return; }
   if(act==='g-open'){ svMailGroup(+t.dataset.g); return; }
-  if(act==='popup'){ svPopup(true); return; } if(act==='add'){ svOpenEdit(null); return; } if(act==='csv'){ svCsv(); return; } if(act==='xlsx'){ svXlsx(); return; } if(act==='cv'){ svCv(); return; } if(act==='ads'){ svAdsBtn(); return; }
+  if(act==='popup'){ svPopup(true); return; } if(act==='add'){ svOpenEdit(null); return; } if(act==='csv'){ svCsv(); return; } if(act==='xlsx'){ svXlsx(); return; } if(act==='cv'){ svCv(); return; }
+    if(act==='upd'){ (async()=>{ try{ await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r=>r.unregister())); }catch(_){} try{ await Promise.all((await caches.keys()).map(k=>caches.delete(k))); }catch(_){} location.reload(); })(); return; } if(act==='ads'){ svAdsBtn(); return; }
   const row = t.closest('[data-id]'), c = row && svList().find(x=>x.id===row.dataset.id); if(!c) return; ensureSuivi();
   const k = row.dataset.k ? +row.dataset.k : svStage(c);
   if(act==='edit') svOpenEdit(c.id);
@@ -3740,7 +3774,7 @@ function svToast(m,undo){ const t = document.createElement('div'); t.className =
   if(undo){ const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = '↩️ Annuler'; b.style.cssText = 'margin-left:10px;padding:4px 10px;font-size:12.5px;'; b.onclick = () => { t.remove(); undo(); }; t.appendChild(b); }
   document.body.appendChild(t); setTimeout(()=>t.remove(), undo ? 12000 : 9000); }
 async function svBoot(){
-  ensureSuivi(); const mx = await safeStorageGet('sio_bcc_max'); if(mx && +mx.value>=2) svMax = +mx.value;
+  ensureSuivi(); if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent))) document.documentElement.classList.add('sv-ios'); $id('svm-body').addEventListener('input', svPrev); const mx = await safeStorageGet('sio_bcc_max'); if(mx && +mx.value>=2) svMax = +mx.value;
   const done = await safeStorageGet('sio_dedupe_v2');           // nettoyage des doublons existants : une fois par appareil
   if(!(done && done.value)){ const r = dedupeExisting(); await safeStorageSet('sio_dedupe_v2','1'); if(r.length) svToast('🧹 '+r.length+' doublon(s) fusionné(s) — restaurables dans la corbeille'); }
   const ad = await safeStorageGet('sio_suivi_ads_v1'); let nA = 0;
